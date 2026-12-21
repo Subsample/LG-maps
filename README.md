@@ -6,7 +6,7 @@ Interactive maps of student network groups, built as single self-contained HTML 
 | --- | --- | --- |
 | ESTIEM Local Groups (Europe) | https://subsample.github.io/LG-maps/estiem/ | `estiem/index.html` |
 | IAESTE member countries (world) and local committees (Germany) | https://subsample.github.io/LG-maps/iaeste/ | `iaeste/index.html` |
-| VWI Hochschulgruppen and Regionalgruppen (Germany, Romania inset) | https://subsample.github.io/LG-maps/vwi/ | `vwi/index.html` |
+| VWI Hochschulgruppen and Regionalgruppen (Germany, plus Bucharest) | https://subsample.github.io/LG-maps/vwi/ | `vwi/index.html` |
 
 Each map is one HTML file with its data and geometry built in. There is no build step and no backend.
 
@@ -19,7 +19,12 @@ Drop an iframe into the page, e.g. in an Elementor **HTML** widget:
 ```
 
 - `vwi/#en` opens the VWI map in English, `#de` in German. `#rg` opens the Regionalgruppen view, `#hg` the Hochschulgruppen view; they combine, e.g. `vwi/#rg-en`.
-- The VWI Regionalgruppen cover areas by postcode, and vwi.org publishes no boundaries, so the map shows each one as a point at the place the VWI map gives for it. RG România is placed at the centre of Bucharest.
+- The VWI map draws areas only roughly, because vwi.org publishes no boundaries:
+  - Student regions (shown when you pick a region): every place belongs to the region of the nearest Hochschulgruppe, as the crow flies.
+  - Regionalgruppen: districts and states assigned to a group by hand. District boundaries are from GADM, via [deutschlandGeoJSON](https://github.com/isellsoap/deutschlandGeoJSON), simplified.
+  - The points show the place the VWI map gives for each group. RG România is placed at the centre of Bucharest.
+- Bucharest lies outside the map; a pointer at the map's edge shows the distance and zooms out to it.
+- The VWI's partner associations in Austria (WING) and Switzerland (VWI Schweiz) are named on the map, with links to their pages on vwi.org.
 - `iaeste/#germany` opens the IAESTE map in the Germany view, `#world` in the world view.
 - When embedded, the plain mouse wheel and one-finger swipes scroll the host page. Zooming takes Ctrl/⌘ + scroll or two fingers. Add `?coop=0` to the URL to turn this off.
 
