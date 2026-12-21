@@ -7,6 +7,8 @@ Interactive maps of student network groups, built as single self-contained HTML 
 | ESTIEM Local Groups (Europe) | https://subsample.github.io/LG-maps/estiem/ | `estiem/index.html` |
 | IAESTE member countries (world) and local committees (Germany) | https://subsample.github.io/LG-maps/iaeste/ | `iaeste/index.html` |
 | VWI Hochschulgruppen and Regionalgruppen (Germany, plus Bucharest) | https://subsample.github.io/LG-maps/vwi/ | `vwi/index.html` |
+| Associations and the scientific network (Europe and world) | https://subsample.github.io/LG-maps/verbaende/ | `verbaende/index.html` |
+| Potential network: overview of all layers, linking to the maps above | https://subsample.github.io/LG-maps/netzwerk/ | `netzwerk/index.html` |
 
 Each map is one HTML file with its data and geometry built in. There is no build step and no backend.
 
@@ -27,6 +29,8 @@ Drop an iframe into the page, e.g. in an Elementor **HTML** widget:
   - The points show the place the VWI map gives for each group. RG România is placed at the centre of Bucharest.
 - Bucharest lies outside the map; a pointer at the map's edge shows the distance and zooms out to it.
 - The VWI's partner associations in Austria (WING) and Switzerland (VWI Schweiz) are named on the map, with links to their pages on vwi.org.
+- `verbaende/#wi`, `#ingenieure`, `#wiwi` and `#wissenschaft` open the tabs of the associations map.
+- `netzwerk/` holds a snapshot of the points of the other maps (as of 21.12.2026). After a bigger change to one of them, the overview needs a refresh. `netzwerk/#deutschland` and `#welt` open those views.
 - `iaeste/#germany` opens the IAESTE map in the Germany view, `#world` in the world view.
 - When embedded, the plain mouse wheel and one-finger swipes scroll the host page. Zooming takes Ctrl/⌘ + scroll or two fingers. Add `?coop=0` to the URL to turn this off.
 
