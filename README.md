@@ -6,7 +6,7 @@ Interactive maps of student network groups, built as single self-contained HTML 
 | --- | --- | --- |
 | ESTIEM Local Groups (Europe) | https://subsample.github.io/LG-maps/estiem/ | `estiem/index.html` |
 | IAESTE member countries (world) and local committees (Germany) | https://subsample.github.io/LG-maps/iaeste/ | `iaeste/index.html` |
-| VWI Hochschulgruppen (Germany, plus Bucharest) | https://subsample.github.io/LG-maps/vwi/ | `vwi/index.html` |
+| VWI Hochschulgruppen and Regionalgruppen (Germany, Romania inset) | https://subsample.github.io/LG-maps/vwi/ | `vwi/index.html` |
 
 Each map is one HTML file with its data and geometry built in. There is no build step and no backend.
 
@@ -18,7 +18,8 @@ Drop an iframe into the page, e.g. in an Elementor **HTML** widget:
 <iframe src="https://subsample.github.io/LG-maps/estiem/" style="width:100%;height:80vh;min-height:560px;border:0;border-radius:12px" loading="lazy" title="ESTIEM Local Groups Map"></iframe>
 ```
 
-- `vwi/#en` opens the VWI map in English, `#de` in German.
+- `vwi/#en` opens the VWI map in English, `#de` in German. `#rg` opens the Regionalgruppen view, `#hg` the Hochschulgruppen view; they combine, e.g. `vwi/#rg-en`.
+- The VWI Regionalgruppen cover areas by postcode, and vwi.org publishes no boundaries, so the map shows each one as a point at the place the VWI map gives for it. RG România is placed at the centre of Bucharest.
 - `iaeste/#germany` opens the IAESTE map in the Germany view, `#world` in the world view.
 - When embedded, the plain mouse wheel and one-finger swipes scroll the host page. Zooming takes Ctrl/⌘ + scroll or two fingers. Add `?coop=0` to the URL to turn this off.
 
