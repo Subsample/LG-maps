@@ -20,8 +20,10 @@ Drop an iframe into the page, e.g. in an Elementor **HTML** widget:
 
 - `vwi/#en` opens the VWI map in English, `#de` in German. `#rg` opens the Regionalgruppen view, `#hg` the Hochschulgruppen view; they combine, e.g. `vwi/#rg-en`.
 - The VWI map draws areas only roughly, because vwi.org publishes no boundaries:
-  - Student regions (shown when you pick a region): every place belongs to the region of the nearest Hochschulgruppe, as the crow flies.
-  - Regionalgruppen: districts and states assigned to a group by hand. District boundaries are from GADM, via [deutschlandGeoJSON](https://github.com/isellsoap/deutschlandGeoJSON), simplified.
+  - Student regions (shown when you pick one or more regions, in the side panel or the top bar): every place belongs to the region of the nearest Hochschulgruppe, as the crow flies.
+  - Regionalgruppen: districts and states assigned to a group by hand.
+- All VWI map geometry sits in one shared topology, so borders line up exactly: German districts and states from GADM via [deutschlandGeoJSON](https://github.com/isellsoap/deutschlandGeoJSON) (highest detail level), neighbouring countries from Natural Earth 10m, with their border to Germany laid onto the German outline. Everything is simplified together.
+- The top bar of the VWI map filters the Hochschulgruppen by student region and can highlight the groups that are also ESTIEM Local Groups.
   - The points show the place the VWI map gives for each group. RG România is placed at the centre of Bucharest.
 - Bucharest lies outside the map; a pointer at the map's edge shows the distance and zooms out to it.
 - The VWI's partner associations in Austria (WING) and Switzerland (VWI Schweiz) are named on the map, with links to their pages on vwi.org.
@@ -49,8 +51,8 @@ Not covered by this license:
 - **Names and logos.** The ESTIEM, IAESTE and VWI names and logos (including the IAESTE emblem shown in the IAESTE map and the VWI logo shown in the VWI map) belong to their organisations.
 - **Third-party components.** These keep their own licenses:
   - d3 and topojson-client: ISC license.
-  - World geometry: [Natural Earth](https://www.naturalearthdata.com/) (public domain), via the world-atlas package (ISC).
-  - German state outlines: from public-domain sources ([deutschlandGeoJSON](https://github.com/isellsoap/deutschlandGeoJSON), Unlicense).
+  - World geometry: [Natural Earth](https://www.naturalearthdata.com/) (public domain), via the world-atlas package (ISC); the VWI map uses the 10m countries directly.
+  - German state and district outlines: from [deutschlandGeoJSON](https://github.com/isellsoap/deutschlandGeoJSON) (Unlicense), based on GADM.
   - Fonts from Google Fonts: SIL Open Font License.
 
 Group lists, links and contact details were taken from public pages (estiem.org, my.estiem.org, iaeste.org, iaeste.de) in November 2026, and for the VWI map from vwi.org in December 2026. They change over time, so check them before relying on them.
