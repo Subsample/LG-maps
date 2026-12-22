@@ -38,7 +38,7 @@ Drop an iframe into the page, e.g. in an Elementor **HTML** widget:
 - `netzwerk/` holds a snapshot of the points of the other maps (as of 21.12.2026). After a bigger change to one of them, the overview needs a refresh. `netzwerk/#deutschland` and `#welt` open those views.
 - `iaeste/#germany` opens the IAESTE map in the Germany view, `#world` in the world view.
 - `vdi/#darmstadt` and `boersen/#darmstadt` open those maps on the group responsible for Darmstadt.
-- `meine-gruppen/#darmstadt` opens the Darmstadt view, `#welt` the world view; add `grenz` (e.g. `#welt-grenz`) to show the borderline cases.
+- `meine-gruppen/#darmstadt` opens the Darmstadt view.
 - The VDI and BVH maps reuse the geometry of the VWI map (German states and neighbouring countries).
 - When embedded, the plain mouse wheel and one-finger swipes scroll the host page. Zooming takes Ctrl/⌘ + scroll or two fingers. Add `?coop=0` to the URL to turn this off.
 
