@@ -1,0 +1,222 @@
+[
+ {
+  "slug": "rg-berlin-brandenburg",
+  "name": "RG Berlin-Brandenburg",
+  "area": "Berlin und Brandenburg",
+  "areaEn": "Berlin and Brandenburg",
+  "li": "https://www.linkedin.com/groups/8963127/",
+  "lat": 52.5183,
+  "lon": 13.4087,
+  "city": "Berlin"
+ },
+ {
+  "slug": "rg-bodensee",
+  "name": "RG Bodensee",
+  "area": "Rund um den Bodensee",
+  "areaEn": "Around Lake Constance",
+  "li": "https://www.linkedin.com/groups/8932194/",
+  "lat": 47.65,
+  "lon": 9.4799,
+  "city": "Friedrichshafen"
+ },
+ {
+  "slug": "hg-braunschweig-magdeburg",
+  "name": "RG Braunschweig-Magdeburg",
+  "area": "Braunschweig, Magdeburg und Umgebung",
+  "areaEn": "Braunschweig, Magdeburg and surroundings",
+  "li": "https://www.linkedin.com/groups/13858089/",
+  "lat": 52.2646,
+  "lon": 10.5254,
+  "city": "Braunschweig"
+ },
+ {
+  "slug": "rg-hamburg-schleswig-holstein",
+  "name": "RG Hamburg Schleswig-Holstein",
+  "area": "Hamburg und Schleswig-Holstein",
+  "areaEn": "Hamburg and Schleswig-Holstein",
+  "li": "https://www.linkedin.com/groups/8927812/",
+  "lat": 53.5501,
+  "lon": 9.9918,
+  "city": "Hamburg"
+ },
+ {
+  "slug": "rg-hannover",
+  "name": "RG Hannover",
+  "area": "Hannover und Umgebung",
+  "areaEn": "Hannover and surroundings",
+  "li": "https://www.linkedin.com/groups/12402298/",
+  "lat": 52.3678,
+  "lon": 9.7379,
+  "city": "Hannover"
+ },
+ {
+  "slug": "rg-mecklenburg-vorpommern",
+  "name": "RG Mecklenburg-Vorpommern",
+  "area": "Mecklenburg-Vorpommern",
+  "areaEn": "Mecklenburg-Western Pomerania",
+  "li": "https://www.linkedin.com/groups/8964208/",
+  "lat": 54.0884,
+  "lon": 12.1414,
+  "city": "Rostock"
+ },
+ {
+  "slug": "rg-mittelfranken-oberpfalz",
+  "name": "RG Mittelfranken-Oberpfalz",
+  "area": "Mittelfranken und Oberpfalz",
+  "areaEn": "Middle Franconia and Upper Palatinate",
+  "li": "https://www.linkedin.com/groups/8925029/",
+  "lat": 49.4552,
+  "lon": 11.0773,
+  "city": "Nürnberg"
+ },
+ {
+  "slug": "rg-nordhessen-1",
+  "name": "RG Nordhessen",
+  "area": "Nordhessen",
+  "areaEn": "Northern Hesse",
+  "li": "https://www.linkedin.com/groups/8932109/",
+  "lat": 51.3121,
+  "lon": 9.4929,
+  "city": "Kassel"
+ },
+ {
+  "slug": "rg-ober-und-unterfranken",
+  "name": "RG Ober- und Unterfranken",
+  "area": "Oberfranken und Unterfranken",
+  "areaEn": "Upper and Lower Franconia",
+  "li": "https://www.linkedin.com/groups/8960207/",
+  "lat": 49.7937,
+  "lon": 9.9282,
+  "city": "Würzburg"
+ },
+ {
+  "slug": "rg-oberbayern",
+  "name": "RG Oberbayern",
+  "area": "Oberbayern",
+  "areaEn": "Upper Bavaria",
+  "li": "https://www.linkedin.com/groups/8930455/",
+  "lat": 48.1372,
+  "lon": 11.5762,
+  "city": "München"
+ },
+ {
+  "slug": "rg-ost-und-niederbayern",
+  "name": "RG Ost- und Niederbayern",
+  "area": "Ostbayern und Niederbayern",
+  "areaEn": "Eastern and Lower Bavaria",
+  "li": "https://www.linkedin.com/groups/8966264/",
+  "lat": 48.5363,
+  "lon": 12.1522,
+  "city": "Landshut"
+ },
+ {
+  "slug": "rg-rhein-neckar",
+  "name": "RG Rhein-Neckar",
+  "area": "Metropolregion Rhein-Neckar",
+  "areaEn": "Rhine-Neckar metropolitan region",
+  "li": "https://www.linkedin.com/groups/10445743/",
+  "lat": 49.4894,
+  "lon": 8.4628,
+  "city": "Mannheim"
+ },
+ {
+  "slug": "rg-rhein-saar",
+  "name": "RG Rhein-Saar",
+  "area": "Rhein-Saar-Region",
+  "areaEn": "Rhine-Saar region",
+  "li": "https://www.linkedin.com/groups/8966265/",
+  "lat": 49.4467,
+  "lon": 7.768,
+  "city": "Kaiserslautern"
+ },
+ {
+  "slug": "rg-rheinland",
+  "name": "RG Rheinland",
+  "area": "Rheinland",
+  "areaEn": "Rhineland",
+  "li": "https://www.linkedin.com/groups/8966267/",
+  "lat": 50.9381,
+  "lon": 6.9594,
+  "city": "Köln"
+ },
+ {
+  "slug": "rg-rom-nia",
+  "name": "RG România",
+  "area": "Rumänien",
+  "areaEn": "Romania",
+  "lat": 44.4268,
+  "lon": 26.1025,
+  "city": "București",
+  "abroad": true
+ },
+ {
+  "slug": "rg-ruhr",
+  "name": "RG Ruhr",
+  "area": "Ruhrgebiet",
+  "areaEn": "Ruhr area",
+  "li": "https://www.linkedin.com/groups/8931330/",
+  "lat": 51.4567,
+  "lon": 7.0135,
+  "city": "Essen"
+ },
+ {
+  "slug": "rg-sachsen",
+  "name": "RG Sachsen",
+  "area": "Sachsen",
+  "areaEn": "Saxony",
+  "li": "https://www.linkedin.com/groups/8930472/",
+  "lat": 51.0478,
+  "lon": 13.7399,
+  "city": "Dresden"
+ },
+ {
+  "slug": "rg-stuttgart-ulm",
+  "name": "RG Stuttgart-Ulm",
+  "area": "Raum Stuttgart und Ulm",
+  "areaEn": "Stuttgart and Ulm area",
+  "li": "https://www.linkedin.com/groups/13890138/",
+  "lat": 48.775,
+  "lon": 9.1778,
+  "city": "Stuttgart"
+ },
+ {
+  "slug": "rg-suedhessen",
+  "name": "RG Südhessen",
+  "area": "Südhessen",
+  "areaEn": "Southern Hesse",
+  "li": "https://www.linkedin.com/groups/13859162/",
+  "lat": 49.8721,
+  "lon": 8.6515,
+  "city": "Darmstadt"
+ },
+ {
+  "slug": "rg-suedwestfalen",
+  "name": "RG Südwestfalen",
+  "area": "Südwestfalen",
+  "areaEn": "South Westphalia",
+  "li": "https://www.linkedin.com/groups/8962300/",
+  "lat": 50.8747,
+  "lon": 8.0251,
+  "city": "Siegen"
+ },
+ {
+  "slug": "rg-thueringen",
+  "name": "RG Thüringen",
+  "area": "Thüringen",
+  "areaEn": "Thuringia",
+  "li": "https://www.linkedin.com/groups/8930664/",
+  "lat": 50.9781,
+  "lon": 11.0294,
+  "city": "Erfurt"
+ },
+ {
+  "slug": "rg-weser-ems",
+  "name": "RG Weser-Ems",
+  "area": "Region Weser-Ems",
+  "areaEn": "Weser-Ems region",
+  "li": "https://www.linkedin.com/groups/8961317/",
+  "lat": 53.1391,
+  "lon": 8.2141,
+  "city": "Oldenburg"
+ }
+]

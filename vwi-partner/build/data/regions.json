@@ -1,0 +1,7 @@
+{
+ "GruNo": {"long": "Gruppe Nord", "color": "#818a8f", "koho": "Lysander Rüegg", "mail": "GruNo@vwi.org"},
+ "UWe": {"long": "Union West", "color": "#e98300", "koho": "Gerrit Kraus", "mail": "UWe@vwi.org"},
+ "NeO": {"long": "Netzwerk Ost", "color": "#0098db", "koho": "Jennifer-Sophia Worm", "mail": "NeO@vwi.org"},
+ "SWeK": {"long": "Süd-West-Kooperation", "color": "#0f377f", "koho": "Nico Leon Schultz", "mail": "SWeK@vwi.org"},
+ "SOKo": {"long": "Süd-Ost-Kooperation", "color": "#a5ae00", "koho": "Roxana Alt", "mail": "SOKo@vwi.org"}
+}
