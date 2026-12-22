@@ -7,13 +7,14 @@ Interactive maps of student network groups, built as single self-contained HTML 
 | ESTIEM Local Groups (Europe) | https://subsample.github.io/LG-maps/estiem/ | `estiem/index.html` |
 | IAESTE member countries (world) and local committees (Germany) | https://subsample.github.io/LG-maps/iaeste/ | `iaeste/index.html` |
 | VWI Hochschulgruppen and Regionalgruppen (Germany, plus Bucharest) | https://subsample.github.io/LG-maps/vwi/ | `vwi/index.html` |
+| VWI Partnerkarte: standalone, fast map of all VWI groups with logos | https://subsample.github.io/LG-maps/vwi-partner/ | `vwi-partner/index.html` |
 | Associations and the scientific network (Europe and world) | https://subsample.github.io/LG-maps/verbaende/ | `verbaende/index.html` |
 | Potential network: overview of all layers, linking to the maps above | https://subsample.github.io/LG-maps/netzwerk/ | `netzwerk/index.html` |
 | VDI Bezirksvereine (Germany) | https://subsample.github.io/LG-maps/vdi/ | `vdi/index.html` |
 | Student investment clubs in the BVH (Germany and Austria) | https://subsample.github.io/LG-maps/boersen/ | `boersen/index.html` |
 | My groups: every group I am active in or a member of | https://subsample.github.io/LG-maps/meine-gruppen/ | `meine-gruppen/index.html` |
 
-Each map is one HTML file with its data and geometry built in. There is no build step and no backend.
+Each map is one HTML file with its data and geometry built in. There is no backend. Only `vwi-partner/` has a build step (Rust, see [its README](vwi-partner/README.md)); its built files are committed.
 
 Group logos sit in `logos/` and are loaded from there by the maps (`../logos/...`). If you host a map yourself, copy the `logos` folder next to the map folder; without it the maps still work and just show no logos. `logos/pruefen/` is a checklist page for reviewing the logos one by one.
 
