@@ -12,7 +12,6 @@ Interactive maps of student network groups, built as single self-contained HTML 
 | Potential network: overview of all layers, linking to the maps above | https://subsample.github.io/LG-maps/netzwerk/ | `netzwerk/index.html` |
 | VDI Bezirksvereine (Germany) | https://subsample.github.io/LG-maps/vdi/ | `vdi/index.html` |
 | Student investment clubs in the BVH (Germany and Austria) | https://subsample.github.io/LG-maps/boersen/ | `boersen/index.html` |
-| My groups: every group I am active in or a member of | https://subsample.github.io/LG-maps/meine-gruppen/ | `meine-gruppen/index.html` |
 
 Each map is one HTML file with its data and geometry built in. There is no backend. Only `vwi-partner/` has a build step (Rust, see [its README](vwi-partner/README.md)); its built files are committed.
 
@@ -39,7 +38,6 @@ Drop an iframe into the page, e.g. in an Elementor **HTML** widget:
 - `netzwerk/` holds a snapshot of the points of the other maps (as of 21.12.2026). After a bigger change to one of them, the overview needs a refresh. `netzwerk/#deutschland` and `#welt` open those views.
 - `iaeste/#germany` opens the IAESTE map in the Germany view, `#world` in the world view.
 - `vdi/#darmstadt` and `boersen/#darmstadt` open those maps on the group responsible for Darmstadt.
-- `meine-gruppen/#darmstadt` opens the Darmstadt view.
 - The VDI and BVH maps reuse the geometry of the VWI map (German states and neighbouring countries).
 - When embedded, the plain mouse wheel and one-finger swipes scroll the host page. Zooming takes Ctrl/⌘ + scroll or two fingers. Add `?coop=0` to the URL to turn this off.
 
