@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VWI Partnerkarte</title>
+<meta name="description" content="Alle Hochschul- und Regionalgruppen des VWI auf einer Karte">
+<link rel="icon" href="data:,">
+<link rel="preload" href="logos.webp" as="image" type="image/webp">
+<style>
+/* Ohne Web-Fonts, Bibliotheken oder CDN: Systemschriften, eine HTML-Datei, ein Logo-Sprite. */
+:root{--navy:#0f377f;--sky:#0098db;--bg:#f0f2f5;--panel:#fff;--ink:#111;--muted:#5a6372;--line:#dde1e7;--sea:#e8eef6;--land:#f6f6f6;--land-l:#cfcfcf;--de:#fff;--de-l:#9aa6b8;--hl:#eaf1fa;--pin-l:#fff;--logo-bg:#fff;
+--f:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#070f1d;--panel:#0c1729;--ink:#e8edf5;--muted:#9aa8bd;--line:#1f2d45;--sea:#081324;--land:#15223a;--land-l:#24324d;--de:#1b2a45;--de-l:#4b5d7d;--hl:#13284a;--pin-l:#0c1729;--logo-bg:#f4f6f9;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;grid-template-rows:auto 1fr;font:15px/1.4 var(--f);background:var(--bg);color:var(--ink)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;background:var(--navy);color:#fff}
+header h1{margin:0;font-size:18px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+header h1 small{font-weight:400;opacity:.75;margin-left:6px;font-size:14px}
+.tabs{display:flex;border:1px solid rgba(255,255,255,.45)}
+.tabs button{font:inherit;font-size:14px;color:#fff;background:none;border:0;padding:6px 12px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:600}
+#q{flex:1 1 180px;min-width:0;max-width:340px;font:inherit;font-size:14px;padding:6px 10px;border:0;background:rgba(255,255,255,.14);color:#fff;outline-offset:1px}
+#q::placeholder{color:rgba(255,255,255,.7)}
+#lang{margin-left:auto;font:inherit;font-size:13px;color:#fff;background:none;border:1px solid rgba(255,255,255,.45);padding:5px 9px;cursor:pointer}
+main{display:grid;grid-template-columns:360px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow:auto;min-height:0;overscroll-behavior:contain}
+#stage{position:relative;overflow:hidden;background:var(--sea);touch-action:none;cursor:grab;min-height:0}
+#stage.drag{cursor:grabbing}
+#pz{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#map{display:block;width:100%;height:100%;overflow:visible}
+.land{fill:var(--land);stroke:var(--land-l);stroke-width:.6;vector-effect:non-scaling-stroke}
+.de{fill:var(--de)}
+#hgr path{fill:var(--c);fill-opacity:.17;stroke:none;transition:fill-opacity .15s}
+#hgr path.on{fill-opacity:.3}
+#rga path{fill:var(--navy);fill-opacity:.06;stroke:var(--navy);stroke-opacity:.35;stroke-width:.8;vector-effect:non-scaling-stroke;transition:fill-opacity .15s}
+#rga path.on{fill-opacity:.24}
+.states{fill:none;stroke:var(--de-l);stroke-width:.7;stroke-dasharray:3 2;vector-effect:non-scaling-stroke}
+.deo{fill:none;stroke:var(--de-l);stroke-width:1.3;vector-effect:non-scaling-stroke}
+body.rg #hgr,body.hg #rga{display:none}
+#pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%) scale(calc(1/var(--k,1)));border:0;padding:0;background:none;cursor:pointer;z-index:1}
+.pin i{display:block;width:13px;height:13px;border-radius:50%;background:var(--c,var(--navy));border:2px solid var(--pin-l);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.pin .b{position:absolute;left:50%;bottom:11px;transform:translateX(-50%);width:52px;height:26px;background-color:var(--logo-bg);border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+body:not(.logos) .pin .b{display:none}
+.pin:hover,.pin.sel{z-index:3}
+.pin.sel i{width:17px;height:17px;outline:3px solid var(--c,var(--navy));outline-offset:1px}
+.pin.dim{opacity:.25}
+#out{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+#out .pin{position:static;transform:none;display:flex;align-items:center;gap:6px;font:600 12.5px var(--f);color:var(--ink);background:var(--panel);border:1px solid var(--line);padding:4px 8px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+#out .pin i{width:11px;height:11px;border-radius:2px}
+#out .pin.sel{outline:2px solid var(--c,var(--navy))}
+#out .pin.sel i{width:11px;height:11px;outline:0}
+.lg{display:block;background:url(logos.webp) no-repeat}
+body.emb #stage{touch-action:pan-x pan-y}
+.ctl{position:absolute;right:10px;top:10px;display:grid;gap:4px}
+.ctl button{width:34px;height:34px;font:600 18px var(--f);background:var(--panel);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.ctl button.t{font-size:11px;width:auto;padding:0 8px}
+.ctl button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+#tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);padding:4px 8px;font-size:13px;box-shadow:0 3px 12px rgba(0,0,0,.15);display:none;max-width:260px;z-index:5}
+.hint{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--muted);background:color-mix(in srgb,var(--panel) 80%,transparent);padding:2px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 4px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:3px 9px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{border-color:var(--c);background:var(--hl);font-weight:600}
+.count{padding:6px 14px 0;font-size:13px;color:var(--muted)}
+ul{list-style:none;margin:0;padding:6px 0 14px}
+li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;width:100%;padding:7px 14px;cursor:pointer;border-left:4px solid transparent}
+li button:hover,li button:focus-visible{background:var(--hl)}
+li button.sel{background:var(--hl);border-left-color:var(--c,var(--navy))}
+li .lg,.nolg{width:64px;height:32px;background-color:var(--logo-bg);border:1px solid var(--line)}
+.nolg{display:grid;place-items:center;font-size:10px;color:#8a93a3}
+li b{display:block;font-size:14px;font-weight:600}
+li small{display:block;color:var(--muted);font-size:12.5px}
+.det{padding:14px;border-bottom:1px solid var(--line)}
+.det .back{font:inherit;font-size:13px;background:none;border:0;color:var(--sky);padding:0;cursor:pointer;margin-bottom:10px}
+.det .big{width:200px;height:100px;margin:4px 0 12px;background-color:var(--logo-bg);border:1px solid var(--line)}
+.det h2{margin:0 0 2px;font-size:19px;line-height:1.25}
+.det p{margin:4px 0;color:var(--muted)}
+.det .tag{display:inline-block;font-size:12px;padding:1px 7px;margin:6px 6px 0 0;border:1px solid var(--c,var(--line));color:var(--ink)}
+.det .tag i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:5px}
+.det a.act{display:block;margin-top:8px;padding:8px 10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
+.det a.act:hover{border-color:var(--sky)}
+.det a.act span{color:var(--muted);font-size:12px;display:block}
+.det .note{font-size:12.5px;color:#8a5a00}
+footer{padding:10px 14px 16px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line)}
+footer a{color:inherit}
+@media (max-width:760px){main{grid-template-columns:1fr;grid-template-rows:58vh auto;overflow:auto}#stage{order:-1}aside{border-right:0;overflow:visible}body{grid-template-rows:auto 1fr;height:auto;min-height:100%}html,body{height:auto}}
+</style></head>
+<body class="hg logos">
+<header><h1>VWI <small id="sub"></small></h1><div class="tabs" role="group"><button id="tHG" aria-pressed="true"></button><button id="tRG" aria-pressed="false"></button></div><input id="q" type="search" autocomplete="off"><button id="lang" type="button"></button></header>
+<main>
+<aside id="side"></aside>
+<div id="stage"><div id="pz">/*SVG*/<div id="pins"></div></div>
+<div class="ctl"><button id="zi" type="button" aria-label="Zoom +">+</button><button id="zo" type="button" aria-label="Zoom −">−</button><button id="zr" type="button" aria-label="Reset">⟲</button><button id="lgT" class="t" type="button" aria-pressed="true">Logos</button></div>
+<div id="out"></div><div id="tip"></div><div class="hint" id="hint"></div></div>
+</main>
+<script>
+const D=/*DATA*/;
+(()=>{
+"use strict";
+const $=s=>document.getElementById(s), body=document.body, W=/*W*/, H=1000;
+const A=D.atlas, R=D.regions;
+const T={de:{sub:"Hochschul- und Regionalgruppen",hg:"Hochschulgruppen",rg:"Regionalgruppen",q:"Gruppe, Stadt oder Hochschule suchen",n:(a,b)=>a===b?`${a} Gruppen`:`${a} von ${b} Gruppen`,all:"Alle",back:"← Zurück zur Liste",web:"Website",vwi:"Profil auf vwi.org",li:"LinkedIn-Gruppe",since:"im VWI seit",estiem:"auch ESTIEM Local Group",region:"Studentische Region",koho:"KoHo",area:"Gebiet",nologo:"kein Logo",abroad:"außerhalb der Karte",hint:"Strg + Mausrad oder zwei Finger zum Zoomen",hintTop:"Ziehen zum Verschieben · Mausrad zum Zoomen",hintTouch:"Zwei Finger zum Zoomen",src:"Daten: vwi.org (Dez. 2026). Logos von den Partnerseiten der Gruppen auf vwi.org. Grenzen: GADM, Natural Earth. Gebiete nur ungefähr."},
+en:{sub:"University and regional groups",hg:"University groups",rg:"Regional groups",q:"Search group, city or university",n:(a,b)=>a===b?`${a} groups`:`${a} of ${b} groups`,all:"All",back:"← Back to the list",web:"Website",vwi:"Profile on vwi.org",li:"LinkedIn group",since:"in the VWI since",estiem:"also an ESTIEM Local Group",region:"Student region",koho:"Coordinator",area:"Area",nologo:"no logo",abroad:"outside the map",hint:"Ctrl + wheel or two fingers to zoom",hintTop:"Drag to pan · wheel to zoom",hintTouch:"Two fingers to zoom",src:"Data: vwi.org (Dec 2026). Logos from the groups' partner pages on vwi.org. Borders: GADM, Natural Earth. Areas are approximate."}};
+const embedded=window.self!==window.top && !/[?&]coop=0/.test(location.search);
+if(embedded)body.classList.add("emb");
+const S={lang:"de",view:"hg",q:"",reg:null,sel:null,k:1,x:0,y:0,logos:!matchMedia("(max-width:760px)").matches};
+const touch=matchMedia("(pointer:coarse)").matches;
+const t=k=>T[S.lang][k];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const norm=s=>String(s??"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss");
+const all=[...D.hg,...D.rg];
+const bySlug=Object.fromEntries(all.map(d=>[d.slug,d]));
+for(const d of D.hg){d.title=d.city;d.c=R[d.region].color;d.hay=norm([d.city,d.name,d.uni,d.addr,d.region,R[d.region].long].join(" "))}
+for(const d of D.rg){d.title=d.name;d.hay=norm([d.name,d.area,d.areaEn,d.city].join(" "))}
+
+// Logo aus dem Sprite: Zellposition per background-position, Größe per background-size
+const logo=(d,cls,w)=>{if(d.logo==null)return `<span class="nolg ${cls||""}">${esc(t("nologo"))}</span>`;
+  const col=d.logo%A.cols,row=Math.floor(d.logo/A.cols);
+  return `<span class="lg ${cls||""}" style="background-size:${A.cols*100}% ${A.rows*100}%;background-position:${A.cols>1?col/(A.cols-1)*100:0}% ${A.rows>1?row/(A.rows-1)*100:0}%"></span>`};
+
+// ---------- Pins
+const pins=$("pins");
+const pinHTML=d=>`<button class="pin${d.out?" out":""}" data-s="${d.slug}" data-k="${d.k}" style="${d.out?"":`left:${d.x/W*100}%;top:${d.y/H*100}%;`}${d.c?"--c:"+d.c:""}" aria-label="${esc(d.name||d.title)}">${d.logo!=null&&!d.out?logo(d,"b"):""}<i></i>${d.out?`${esc(d.city)} →`:""}</button>`;
+pins.innerHTML=all.filter(d=>!d.out).map(pinHTML).join("");
+$("out").innerHTML=all.filter(d=>d.out).map(pinHTML).join("");
+const pinEl=Object.fromEntries([...pins.children,...$("out").children].map(e=>[e.dataset.s,e]));
+
+// ---------- Liste und Profil
+const side=$("side");
+function visible(){const q=norm(S.q).trim();return (S.view==="hg"?D.hg:D.rg).filter(d=>(!S.reg||d.region===S.reg)&&(!q||q.split(/\s+/).every(w=>d.hay.includes(w))))}
+function renderSide(){
+  if(S.sel){renderDet(bySlug[S.sel]);return}
+  const v=visible(),tot=(S.view==="hg"?D.hg:D.rg).length;
+  let h="";
+  if(S.view==="hg")h+=`<div class="chips"><button class="chip" data-r="" aria-pressed="${!S.reg}" style="--c:var(--navy)">${esc(t("all"))}</button>${Object.entries(R).map(([k,r])=>`<button class="chip" data-r="${k}" aria-pressed="${S.reg===k}" style="--c:${r.color}" title="${esc(r.long)}"><i></i>${k}</button>`).join("")}</div>`;
+  h+=`<div class="count">${esc(t("n")(v.length,tot))}</div><ul>`;
+  const sorted=[...v].sort((a,b)=>a.title.localeCompare(b.title,"de"));
+  h+=sorted.map(d=>`<li><button data-s="${d.slug}" style="${d.c?"--c:"+d.c:""}">${logo(d)}<span><b>${esc(d.title)}</b><small>${esc(d.k==="hg"?d.uni:(S.lang==="en"?d.areaEn:d.area))}</small></span></button></li>`).join("");
+  h+=`</ul><footer>${esc(t("src"))}</footer>`;
+  side.innerHTML=h;
+  const show=new Set(v.map(d=>d.slug));
+  for(const d of all)pinEl[d.slug].classList.toggle("dim",d.k===S.view&&!show.has(d.slug));
+}
+function renderDet(d){
+  const reg=d.region&&R[d.region];
+  let h=`<div class="det" style="${d.c?"--c:"+d.c:""}"><button class="back" id="back">${esc(t("back"))}</button>${logo(d,"big")}<h2>${esc(d.name||d.title)}</h2>`;
+  if(d.k==="hg"){h+=`<p>${esc(d.uni)}</p>${d.addr?`<p>${esc(d.addr)}</p>`:""}`;
+    h+=`<span class="tag"><i></i>${esc(d.region)} · ${esc(reg.long)}</span>`;
+    if(d.since)h+=`<span class="tag">${esc(t("since"))} ${d.since}</span>`;
+    if(d.estiem)h+=`<span class="tag">${esc(t("estiem"))}</span>`;
+    if(d.note)h+=`<p class="note">${esc(d.note)}</p>`;
+    if(d.web)h+=`<a class="act" href="${esc(d.web)}" target="_blank" rel="noopener">${esc(t("web"))} ↗<span>${esc(d.web.replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))}</span></a>`;
+    h+=`<a class="act" href="https://www.vwi.org/gruppen/${esc(d.slug)}/" target="_blank" rel="noopener">${esc(t("vwi"))} ↗</a>`;
+    h+=`<a class="act" href="mailto:${esc(reg.mail)}">${esc(t("koho"))} ${esc(d.region)}: ${esc(reg.koho)}<span>${esc(reg.mail)}</span></a>`;
+  }else{h+=`<p>${esc(t("area"))}: ${esc(S.lang==="en"?d.areaEn:d.area)}</p>`;
+    if(d.li)h+=`<a class="act" href="${esc(d.li)}" target="_blank" rel="noopener">${esc(t("li"))} ↗</a>`;
+    h+=`<a class="act" href="https://www.vwi.org/gruppen/${esc(d.slug)}/" target="_blank" rel="noopener">${esc(t("vwi"))} ↗</a>`}
+  if(d.out)h+=`<p class="note">${esc(d.city)}: ${esc(t("abroad"))}</p>`;
+  side.innerHTML=h+`</div>`;side.scrollTop=0;
+}
+
+// ---------- Auswahl, Ansicht, Sprache
+function areaFor(d){return d.k==="hg"?document.querySelector(`#hgr [data-r="${d.region}"]`):document.querySelector(`#rga [data-s="${d.slug}"]`)}
+let lit=[];
+function light(d){lit.forEach(e=>e.classList.remove("on"));lit=[];
+  if(S.reg&&S.view==="hg"){const e=document.querySelector(`#hgr [data-r="${S.reg}"]`);e&&(e.classList.add("on"),lit.push(e))}
+  if(d){const e=areaFor(d);e&&(e.classList.add("on"),lit.push(e))}}
+function select(slug,fly){
+  if(S.sel)pinEl[S.sel]?.classList.remove("sel");
+  S.sel=slug;const d=slug&&bySlug[slug];
+  if(d&&d.k!==S.view)setView(d.k,true);
+  if(d){pinEl[slug].classList.add("sel");if(fly&&!d.out)focus(d.x,d.y)}
+  light(d);renderSide();writeHash();
+}
+function setView(v,keep){S.view=v;body.classList.toggle("hg",v==="hg");body.classList.toggle("rg",v==="rg");
+  $("tHG").setAttribute("aria-pressed",v==="hg");$("tRG").setAttribute("aria-pressed",v==="rg");
+  for(const d of all)pinEl[d.slug].style.display=d.k===v?"":"none";
+  if(!keep){S.sel&&pinEl[S.sel].classList.remove("sel");S.sel=null;light(null);renderSide();writeHash()}}
+function setLang(l){S.lang=l;document.documentElement.lang=l;$("sub").textContent=t("sub");$("tHG").textContent=`${t("hg")} (${D.hg.length})`;$("tRG").textContent=`${t("rg")} (${D.rg.length})`;
+  $("q").placeholder=t("q");$("lang").textContent=l==="de"?"EN":"DE";$("hint").textContent=touch?t("hintTouch"):embedded?t("hint"):t("hintTop");renderSide()}
+function writeHash(){const p=[S.sel||S.view];if(S.lang==="en")p.push("en");history.replaceState(null,"","#"+p.join("-"))}
+function readHash(){const h=decodeURIComponent(location.hash.slice(1));let l="de",rest=h;
+  if(/(^|-)en$/.test(h)){l="en";rest=h.replace(/-?en$/,"")}
+  S.lang=l;if(bySlug[rest]){setView(bySlug[rest].k,true);setLang(l);select(rest,true)}else{setView(rest==="rg"?"rg":"hg");setLang(l)}}
+
+// ---------- Ereignisse
+$("tHG").onclick=()=>setView("hg");$("tRG").onclick=()=>setView("rg");
+$("lang").onclick=()=>{setLang(S.lang==="de"?"en":"de");writeHash()};
+$("q").oninput=e=>{S.q=e.target.value;if(S.sel){S.sel&&pinEl[S.sel].classList.remove("sel");S.sel=null;light(null)}renderSide()};
+$("q").onkeydown=e=>{if(e.key==="Enter"){const v=visible();if(v.length)select(v[0].slug,true)}};
+side.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="back"){select(null);return}
+  if(b.dataset.r!==undefined){S.reg=b.dataset.r||null;light(null);renderSide();return}
+  if(b.dataset.s)select(b.dataset.s,true)};
+side.onmouseover=e=>{const b=e.target.closest("li button");if(b&&!S.sel)light(bySlug[b.dataset.s])};
+side.onmouseleave=()=>{if(!S.sel)light(null)};
+$("lgT").onclick=()=>{S.logos=!S.logos;body.classList.toggle("logos",S.logos);$("lgT").setAttribute("aria-pressed",S.logos)};
+const tip=$("tip"),stage=$("stage");
+pins.onmouseover=e=>{const p=e.target.closest(".pin");if(!p)return;const d=bySlug[p.dataset.s];
+  tip.innerHTML=`<b>${esc(d.title)}</b>${d.k==="hg"?`<br>${esc(d.uni)}`:""}`;tip.style.display="block";if(!S.sel)light(d)};
+pins.onmousemove=e=>{const r=stage.getBoundingClientRect();let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+tip.offsetWidth>r.width)x-=tip.offsetWidth+28;tip.style.left=x+"px";tip.style.top=y+"px"};
+pins.onmouseout=e=>{if(!e.relatedTarget?.closest?.(".pin")){tip.style.display="none";if(!S.sel)light(null)}};
+pins.onclick=e=>{const p=e.target.closest(".pin");if(p&&!moved)select(p.dataset.s,false)};
+// Klick auf eine Fläche wählt die zugehörige Gruppe / Region
+$("out").onclick=e=>{const p=e.target.closest(".pin");p&&select(p.dataset.s,false)};
+$("map").onclick=e=>{if(moved)return;const p=e.target;
+  if(p.dataset.s&&bySlug[p.dataset.s])select(p.dataset.s,false);
+  else if(p.dataset.r){S.reg=S.reg===p.dataset.r?null:p.dataset.r;if(S.sel){pinEl[S.sel].classList.remove("sel");S.sel=null}light(null);renderSide();writeHash()}};
+
+// ---------- Verschieben und Zoomen (nur CSS-Transform, kein Neuzeichnen)
+const pz=$("pz");let base=1,bx=0,by=0;
+function fit(){const r=stage.getBoundingClientRect();base=Math.min(r.width/W,r.height/H);bx=(r.width-W*base)/2;by=(r.height-H*base)/2;pz.style.width=W+"px";pz.style.height=H+"px";apply()}
+function clamp(){if(S.k<=1){S.x=0;S.y=0;return}const r=stage.getBoundingClientRect(),s=base*S.k;
+  const tx=Math.min(r.width/2,Math.max(r.width/2-W*s,bx+S.x)),ty=Math.min(r.height/2,Math.max(r.height/2-H*s,by+S.y));S.x=tx-bx;S.y=ty-by}
+function apply(){clamp();const s=base*S.k;pz.style.transform=`translate(${bx+S.x}px,${by+S.y}px) scale(${s})`;pz.style.setProperty("--k",s)}
+function zoomAt(f,cx,cy){const s0=base*S.k;const k=Math.min(12,Math.max(1,S.k*f));const s1=base*k;
+  const px=(cx-bx-S.x)/s0,py=(cy-by-S.y)/s0;S.k=k;S.x=cx-bx-px*s1;S.y=cy-by-py*s1;apply()}
+function focus(x,y){const r=stage.getBoundingClientRect();if(S.k<2.2)S.k=2.2;const s=base*S.k;S.x=r.width/2-bx-x*s;S.y=r.height/2-by-y*s;
+  pz.style.transition="transform .35s ease";apply();setTimeout(()=>pz.style.transition="",360)}
+$("zi").onclick=()=>{const r=stage.getBoundingClientRect();zoomAt(1.6,r.width/2,r.height/2)};
+$("zo").onclick=()=>{const r=stage.getBoundingClientRect();zoomAt(1/1.6,r.width/2,r.height/2)};
+$("zr").onclick=()=>{S.k=1;S.x=S.y=0;apply()};
+stage.addEventListener("wheel",e=>{if(embedded&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const r=stage.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0016)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const pts=new Map();let moved=false,last=null,dist0=0;
+stage.addEventListener("pointerdown",e=>{if(e.target.closest(".ctl,#out"))return;pts.set(e.pointerId,[e.clientX,e.clientY]);moved=false;last=[e.clientX,e.clientY];
+  if(pts.size===2){const[a,b]=[...pts.values()];dist0=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+stage.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),r=stage.getBoundingClientRect();
+    if(dist0)zoomAt(d/dist0,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);dist0=d;moved=true;return}
+  if(e.pointerType==="touch"&&embedded)return;
+  const dx=e.clientX-prev[0],dy=e.clientY-prev[1];
+  if(!moved&&Math.hypot(e.clientX-last[0],e.clientY-last[1])<4)return;
+  if(!moved){moved=true;stage.setPointerCapture(e.pointerId);stage.classList.add("drag")}
+  S.x+=dx;S.y+=dy;apply()});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)dist0=0;stage.classList.remove("drag");setTimeout(()=>{if(!pts.size)moved=false},0)};
+stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+stage.addEventListener("dblclick",e=>{if(e.target.closest(".ctl,.pin"))return;const r=stage.getBoundingClientRect();zoomAt(2,e.clientX-r.left,e.clientY-r.top)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&S.sel)select(null)});
+new ResizeObserver(fit).observe(stage);
+addEventListener("hashchange",readHash);
+body.classList.toggle("logos",S.logos);$("lgT").setAttribute("aria-pressed",S.logos);
+fit();readHash();
+})();
+</script>
+</body></html>
