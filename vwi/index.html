@@ -1,4 +1,6 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.d-logo { margin: 0 0 10px; padding: 8px 12px; background: #fff; border-radius: 8px; width: max-content; max-width: 100%; }
+.d-logo img { display: block; max-height: 60px; max-width: 240px; }
+</style></head><body>
 <title>VWI Hochschul- und Regionalgruppen</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -852,6 +854,8 @@ function closeDetail() {
 }
 const linkAct = (href, k, v, primary) => `<a class="act${primary ? " primary" : ""}" href="${esc(href)}" target="_blank" rel="noopener"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span><span class="arr" aria-hidden="true">↗</span></a>`;
 const copyRow = (val, idx) => `<div class="copyrow"><span class="sel-text" id="cp${idx}">${esc(val)}</span><button type="button" class="copy" data-cp="${idx}">${esc(t("copy"))}</button></div>`;
+// Logos der Gruppen von ihren Partnerseiten auf vwi.org (Dezember 2026), in ../logos/vwi/.
+const GROUP_LOGOS = new Set(["hg-aachen", "hg-ansbach", "hg-augsburg", "hg-bayreuth", "hg-berlin", "hg-bielefeld", "hg-bielefeld-1", "hg-braunschweig-magdeburg", "hg-bremen", "hg-chemnitz", "hg-cottbus", "hg-darmstadt", "hg-deggendorf", "hg-dortmund", "hg-dresden", "hg-duisburg-essen", "hg-erlangen-nuernberg", "hg-esslingen", "hg-friedrichshafen", "hg-fulda", "hg-hamburg", "hg-hannover", "hg-hdm-stuttgart", "hg-heidenheim", "hg-ilmenau", "hg-kaiserslautern", "hg-karlsruhe", "hg-kassel", "hg-kempten", "hg-landshut", "hg-magdeburg", "hg-mainz", "hg-muenchen-vwi-estiem-hochschulgruppe-muenchen-e-v", "hg-niederrhein", "hg-pforzheim", "hg-rostock", "hg-siegen", "rg-berlin-brandenburg", "rg-bodensee", "rg-hamburg-schleswig-holstein", "rg-hannover", "rg-mecklenburg-vorpommern", "rg-mittelfranken-oberpfalz", "rg-nordhessen-1", "rg-ober-und-unterfranken", "rg-oberbayern", "rg-ost-und-niederbayern", "rg-rhein-neckar", "rg-rhein-saar", "rg-rheinland", "rg-ruhr", "rg-sachsen", "rg-stuttgart-ulm", "rg-suedhessen", "rg-suedwestfalen", "rg-thueringen", "rg-weser-ems"]);
 function renderDetail() {
   const items = ITEMS(), d = items[state.sel], h = home(), isHome = d.id === h.id, hg = d.kind === "hg";
   const nearest = items.filter(x => x.id !== d.id).map(x => ({ x, k: km(d, x) })).sort((a, b) => a.k - b.k)[0];
@@ -881,7 +885,7 @@ function renderDetail() {
   }
   $("detail").innerHTML = `
     <button type="button" class="back" id="back">← ${esc(t("back"))}</button>
-    <div>${head}</div>
+    <div>${GROUP_LOGOS.has(d.slug) ? `<div class="d-logo"><img src="../logos/vwi/${d.slug}.webp" alt="Logo ${esc(title(d))}" onerror="this.parentNode.remove()"></div>` : ""}${head}</div>
     <div class="actions">${acts}</div>
     <dl class="facts">
       ${facts}

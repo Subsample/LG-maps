@@ -20,6 +20,8 @@ button{font:inherit;color:inherit}
 .est{display:inline-block;font:600 12px/1 Inter,sans-serif;color:#1a0f1f;background:#e8c99b;border-radius:4px;padding:3px 6px;vertical-align:2px;margin-left:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+#card .lgo{margin:0 0 8px;padding:6px 10px;background:#fff;border-radius:8px;width:max-content;max-width:100%}
+#card .lgo img{display:block;max-height:44px;max-width:220px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -292,9 +294,12 @@ const $=id=>document.getElementById(id);
 const chips=$('chips');
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;on[k]=on[k]?0:1;b.setAttribute('aria-pressed',on[k]?'true':'false');draw()});
 
+// Logos (Quelle: Partnerseiten auf vwi.org, Dezember 2026), in ../logos/verbaende/
+const VLOGO={vwi:'../logos/verbaende/vwi.webp',estiem:'../logos/verbaende/estiem.webp',wing:'../logos/verbaende/wing.webp',vwich:'../logos/verbaende/vwich.webp',vdi:'../logos/verbaende/vdi.svg',ffbt:'../logos/verbaende/ffbt.webp'};
 function card(){
  const d=D.find(x=>x.id===sel),c=CAT[d.k];
- $('card').innerHTML=`<div class="k"><i style="background:${c.c}"></i>${esc(c.n)} · ${esc(d.c)}</div><h3>${esc(d.n)}</h3><div class="num">${esc(d.m)}${tag(d)}</div>${d.b?`<div class="basis">${esc(d.b)}</div>`:''}<dl><dt>Stand</dt><dd>${esc(d.st||'–')}</dd><dt>Gegründet</dt><dd>${esc(d.y)}</dd></dl><p>${esc(d.w)}</p>${d.net?`<div class="net"><b>International vernetzt</b>${esc(d.net)}</div>`:''}<a href="${esc(d.src)}" target="_blank" rel="noopener">Quelle: ${esc(d.sn)}</a>`;
+ const lg=VLOGO[d.id];
+ $('card').innerHTML=`${lg?`<div class="lgo"><img src="${lg}" alt="Logo ${esc(d.s)}" onerror="this.parentNode.remove()"></div>`:''}<div class="k"><i style="background:${c.c}"></i>${esc(c.n)} · ${esc(d.c)}</div><h3>${esc(d.n)}</h3><div class="num">${esc(d.m)}${tag(d)}</div>${d.b?`<div class="basis">${esc(d.b)}</div>`:''}<dl><dt>Stand</dt><dd>${esc(d.st||'–')}</dd><dt>Gegründet</dt><dd>${esc(d.y)}</dd></dl><p>${esc(d.w)}</p>${d.net?`<div class="net"><b>International vernetzt</b>${esc(d.net)}</div>`:''}<a href="${esc(d.src)}" target="_blank" rel="noopener">Quelle: ${esc(d.sn)}</a>`;
 }
 
 const svg=d3.select('#map'),g=svg.append('g'),gl=g.append('g'),gd=g.append('g');

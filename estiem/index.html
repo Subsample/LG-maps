@@ -1,4 +1,6 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.d-logo { margin: 10px 0 2px; padding: 8px 12px; background: #fff; border-radius: 8px; width: max-content; max-width: 100%; }
+.d-logo img { display: block; max-height: 54px; max-width: 240px; }
+</style></head><body>
 <title>ESTIEM Local Groups</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -378,6 +380,8 @@ const LGS = RAW.map((r, i) => {
   const p = PORTAL[r[0]] || [];
   return { id: i, name: r[0], country: r[1], region: r[2], lat: r[3], lon: r[4], pid: p[0], web: p[1] || null, status: p[2] || null };
 });
+// Logos der deutschen LGs, die zugleich VWI-Hochschulgruppen sind (Quelle: Partnerseiten auf vwi.org, Dezember 2026). Dateien in ../logos/vwi/.
+const LG_LOGO = {"Aachen": "hg-aachen", "Berlin": "hg-berlin", "Braunschweig": "hg-bielefeld-1", "Bremen": "hg-bremen", "Darmstadt": "hg-darmstadt", "Dortmund": "hg-dortmund", "Dresden": "hg-dresden", "Hamburg": "hg-hamburg", "Ilmenau": "hg-ilmenau", "Kaiserslautern": "hg-kaiserslautern", "Karlsruhe": "hg-karlsruhe", "Munich": "hg-muenchen-vwi-estiem-hochschulgruppe-muenchen-e-v", "Siegen": "hg-siegen"};
 const STATUS_DE = { Guest: "Guest Group", Observer: "Observer" };
 function webLabel(u) {
   const h = new URL(u).hostname.replace(/^www\./, "");
@@ -699,6 +703,7 @@ function renderDetail() {
     <button type="button" class="back" id="back">← ${esc(t("back"))}</button>
     <div>
       <div class="d-eyebrow"><span class="sw" style="--rc:${R.color}"></span>${esc(t("regionName", { r: d.region }))}${d.status ? `<span class="badge${d.status === "Suspended" ? " susp" : ""}">${STATUS_DE[d.status]}</span>` : ""}</div>
+      ${LG_LOGO[d.name] ? `<div class="d-logo"><img src="../logos/vwi/${LG_LOGO[d.name]}.webp" alt="Logo der Hochschulgruppe ${esc(d.name)}" onerror="this.parentNode.remove()"></div>` : ""}
       <h2 class="d-title disp">LG ${esc(d.name)}</h2>
       <p class="d-country">${esc(countryName(d))}</p>
     </div>
