@@ -38,7 +38,7 @@ The argument is the folder with the logos, named `<slug>.webp` (see `logos/vwi/`
 
 Data in `build/data/`:
 
-- `hg.json`, `rg.json`: groups from vwi.org (December 2026), the same source as the `vwi/` map. HG Mannheim has no point on vwi.org; the map shows Hochschule Mannheim.
+- `hg.json`, `rg.json`: groups from vwi.org (December 2026), the same source as the `vwi/` map. HG Mannheim has no point on vwi.org; the map shows Hochschule Mannheim. The logos of HG Mannheim and HG Bukarest were checked by hand (they sit in `logos/pruefen/` in #6); copy them into the logo folder before a rebuild until they move to `logos/vwi/`.
 - `regions.json`: the five student regions with colour and coordinator.
 - `geo.json`: German outline, states, student regions, Regionalgruppen areas and neighbouring countries (GADM via deutschlandGeoJSON, Natural Earth). The areas are approximate, because vwi.org publishes no boundaries.
 
