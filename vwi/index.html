@@ -1,8 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.d-logo { margin: 0 0 10px; padding: 8px 12px; background: #fff; border-radius: 8px; width: max-content; max-width: 100%; }
-.d-logo img { display: block; max-height: 60px; max-width: 240px; }
-</style></head><body>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VWI Hochschul- und Regionalgruppen</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Interaktive Karte aller Hochschul- und Regionalgruppen des Verbands Deutscher Wirtschaftsingenieure.">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;600&family=Carlito:wght@400;700&display=swap">
@@ -40,7 +43,7 @@
   --panel-w: 380px;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     --band: #0b2a62; --band-ink: #ffffff; --band-muted: rgba(255,255,255,.72);
     --bg: #070f1d; --panel: #0c1729; --sea: #081324; --land: #15223a; --land-line: #24324d;
     --de-land: #1b2a45; --de-land-on: #22406b; --de-line: #4b5d7d;
@@ -50,17 +53,11 @@
     --shadow: 0 3px 14px rgba(0,0,0,.5); color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
-  --band: #0b2a62; --band-ink: #ffffff; --band-muted: rgba(255,255,255,.72);
-  --bg: #070f1d; --panel: #0c1729; --sea: #081324; --land: #15223a; --land-line: #24324d;
-  --de-land: #1b2a45; --de-land-on: #22406b; --de-line: #4b5d7d;
-  --ink: #e8edf5; --muted: #9aa8bd; --line: #1f2d45; --field: #111f36;
-  --accent: #5cb8ec; --accent-ink: #061226; --accent-soft: #13284a; --sky: #33b1ea; --head: #a8d6f5;
-  --marker-line: #0c1729; --halo: #081324; --warn: #e2b259;
-  --shadow: 0 3px 14px rgba(0,0,0,.5); color-scheme: dark;
-}
 
 * { box-sizing: border-box; }
+:root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.45; }
@@ -123,7 +120,7 @@ main { display: grid; grid-template-columns: var(--panel-w) minmax(0, 1fr); min-
 .listbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 20px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 .listbar b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .seg { display: inline-flex; border: 1px solid var(--navy); }
-:root[data-theme="dark"] .seg { border-color: var(--line); }
+@media (prefers-color-scheme: dark) { .seg { border-color: var(--line); } }
 .seg button { border: 0; background: none; padding: 3px 10px; cursor: pointer; font-size: 14px; color: var(--accent); }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
@@ -265,8 +262,13 @@ svg.zoomed .rlabel, .rlabel.off { opacity: 0; }
 @media (max-width: 380px) { .regions { grid-template-columns: 1fr; } .brand .word { font-size: 17px; } }
 @media (min-width: 861px) and (max-width: 1480px) { .stats { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
 
+/* Logo in the detail view */
+.d-logo { margin: 0 0 10px; padding: 8px 12px; background: #fff; border-radius: 8px; width: max-content; max-width: 100%; }
+.d-logo img { display: block; max-height: 60px; max-width: 240px; }
+</style>
+</head>
+<body>
 <div class="app">
   <header class="band">
     <h1 class="brand"><a href="https://www.vwi.org/" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="VWI – Verband Deutscher Wirtschaftsingenieure e.V." width="257" height="112"></a><span class="word" id="brandWord">Hochschulgruppen</span></h1>
@@ -351,7 +353,7 @@ const REGIONS = {
 
 // Aktive Hochschulgruppen laut vwi.org/gruppen/kategorien/hochschulgruppen, Profile und Seiten auf der VWI-Karte, Dez. 2026.
 // Koordinaten von der VWI-Karte (Mannheim hat dort keinen Eintrag: Punkt = Hochschule Mannheim).
-const GROUPS = [{"slug":"hg-aachen","city":"Aachen","name":"VWI/ESTIEM Hochschulgruppe Aachen e.V.","uni":"RWTH Aachen","addr":"Templergraben 55, 52056 Aachen","lat":50.7784,"lon":6.0775,"region":"UWe","web":"https://www.vwi-aachen.de/","estiem":true,"since":2004},{"slug":"hg-ansbach","city":"Ansbach","name":"VWI Hochschulgruppe Ansbach e.V.","uni":"Hochschule Ansbach","addr":"Residenzstraße 8, 91522 Ansbach","lat":49.3004,"lon":10.5719,"region":"SOKo","web":"https://ansbach.vwi.org/","since":2005},{"slug":"hg-augsburg","city":"Augsburg","name":"VWI Hochschulgruppe Augsburg e.V.","uni":"Universität Augsburg","addr":"Universitätsstraße 2, 86159 Augsburg","lat":48.3339,"lon":10.8967,"region":"SOKo","web":"https://vwi-augsburg.de/","since":2014},{"slug":"hg-bayreuth","city":"Bayreuth","name":"VWI Hochschulgruppe Bayreuth e.V.","uni":"Universität Bayreuth","addr":"Universitätsstraße 30, FAN B, 95447 Bayreuth","lat":49.9273,"lon":11.5816,"region":"SOKo","web":"https://bayreuth.vwi.org/","since":2014},{"slug":"hg-berlin","city":"Berlin","name":"VWI/ESTIEM Hochschulgruppe Berlin (AG WiIng e.V.)","uni":"Technische Universität Berlin","addr":"Straße des 17. Juni 145, 10623 Berlin","lat":52.5123,"lon":13.3244,"region":"NeO","web":"https://agwiing.de/","estiem":true,"since":1980},{"slug":"hg-bielefeld-1","city":"Braunschweig","name":"VWI/ESTIEM Hochschulgruppe Braunschweig e.V.","uni":"Technische Universität Braunschweig","addr":"Pockelsstraße 14, 38106 Braunschweig","lat":52.2735,"lon":10.5297,"region":"GruNo","web":"https://www.vwi-braunschweig.de/","estiem":true,"since":1993},{"slug":"hg-bielefeld","city":"Bielefeld","name":"VWI Hochschulgruppe Bielefeld e.V.","uni":"Hochschule Bielefeld","addr":"Wattstraße 22, 33613 Bielefeld","lat":52.0505,"lon":8.5304,"region":"UWe","web":"https://vwi-bielefeld.de/","since":2015},{"slug":"hg-bremen","city":"Bremen","name":"VWI/ESTIEM Hochschulgruppe Bremen e.V.","uni":"Universität Bremen","addr":"Werderstraße 73, 28199 Bremen","lat":53.0695,"lon":8.8069,"region":"GruNo","web":"https://bremen.vwi.org/","estiem":true,"since":2000},{"slug":"hg-bucure-ti","city":"București","name":"VWI/ESTIEM Hochschulgruppe Bukarest","uni":"Universitatea Politehnica din București","addr":"Splaiul Independenței 313, 060033 Bukarest","lat":44.4438,"lon":26.0533,"region":"SOKo","estiem":true,"since":2001},{"slug":"hg-chemnitz","city":"Chemnitz","name":"VWI Hochschulgruppe Chemnitz e.V.","uni":"Technische Universität Chemnitz","addr":"Reichenhainer Str. 51 / 107, 09126 Chemnitz","lat":50.8164,"lon":12.9305,"region":"NeO","web":"https://chemnitz.vwi.org/","since":2004},{"slug":"hg-cottbus","city":"Cottbus","name":"VWI Hochschulgruppe Cottbus e.V.","uni":"BTU Cottbus-Senftenberg","addr":"Erich-Weinert-Straße 1, 03046 Cottbus","lat":51.764,"lon":14.3258,"region":"NeO","web":"https://vwi-cottbus.net/","since":1993},{"slug":"hg-darmstadt","city":"Darmstadt","name":"VWI/ESTIEM Hochschulgruppe Darmstadt e.V.","uni":"Technische Universität Darmstadt","addr":"Hochschulstraße 1, 64289 Darmstadt","lat":49.8769,"lon":8.6566,"region":"SWeK","web":"https://vwi-darmstadt.de/","estiem":true,"since":1989},{"slug":"hg-deggendorf","city":"Deggendorf","name":"VWI Hochschulgruppe Deggendorf e.V.","uni":"Technische Hochschule Deggendorf","addr":"Dieter-Görlitz-Platz 1, 94469 Deggendorf","lat":48.8295,"lon":12.9534,"region":"SOKo","web":"https://vwi-deggendorf.de/","since":2009},{"slug":"hg-dortmund","city":"Dortmund","name":"VWI/ESTIEM Hochschulgruppe Dortmund e.V.","uni":"Technische Universität Dortmund","addr":"Leonhard-Euler-Straße 2, 44227 Dortmund","lat":51.4932,"lon":7.4109,"region":"UWe","web":"https://dortmund.vwi.org/","estiem":true,"since":2004},{"slug":"hg-dresden","city":"Dresden","name":"VWI/ESTIEM Hochschulgruppe Dresden e.V.","uni":"Technische Universität Dresden","addr":"Helmholtzstraße 10, 01069 Dresden","lat":51.0293,"lon":13.7228,"region":"NeO","web":"https://vwi-dresden.de/","estiem":true,"since":1993},{"slug":"hg-duisburg-essen","city":"Duisburg-Essen","name":"VWI Hochschulgruppe Duisburg-Essen e.V.","uni":"Universität Duisburg-Essen","addr":"Lotharstraße 1, 47057 Duisburg","lat":51.4323,"lon":6.8016,"region":"UWe","web":"https://duisburg-essen.vwi.org/","since":2010},{"slug":"hg-erlangen-nuernberg","city":"Erlangen-Nürnberg","name":"VWI-Hochschulgruppe Erlangen-Nürnberg e.V.","uni":"Friedrich-Alexander-Universität Erlangen-Nürnberg","addr":"Cauerstraße 7, 91058 Erlangen","lat":49.5731,"lon":11.0289,"region":"SOKo","web":"http://www.vwi-erlangen.de/","since":2005},{"slug":"hg-esslingen","city":"Esslingen","name":"VWI Hochschulgruppe Esslingen e.V.","uni":"Hochschule Esslingen, Campus Göppingen","addr":"Robert-Bosch-Straße 1, 73037 Göppingen","lat":48.6976,"lon":9.656,"region":"SWeK","web":"http://www.vwi-esslingen.de/","since":2005},{"slug":"hg-friedrichshafen","city":"Friedrichshafen","name":"VWI Hochschulgruppe Friedrichshafen e.V.","uni":"DHBW Ravensburg, Campus Friedrichshafen","addr":"Fallenbrunnen 2, 88045 Friedrichshafen","lat":47.665,"lon":9.4477,"region":"SOKo","web":"https://www.linkedin.com/company/vwi-hochschulgruppe-friedrichshafen-e-v/","since":2010},{"slug":"hg-fulda","city":"Fulda","name":"VWI Hochschulgruppe Fulda e.V.","uni":"Hochschule Fulda","addr":"Leipziger Straße 123, 36069 Fulda","lat":50.5655,"lon":9.6885,"region":"SWeK","web":"https://vwi-fulda.org/","since":2010},{"slug":"hg-hamburg","city":"Hamburg","name":"VWI/ESTIEM Hochschulgruppe Hamburg e.V.","uni":"Universität Hamburg","addr":"Von-Melle-Park 5, 20146 Hamburg","lat":53.5653,"lon":9.9838,"region":"GruNo","web":"https://www.linkedin.com/company/vwi-estiem-hamburg/","estiem":true,"since":2023},{"slug":"hg-hannover","city":"Hannover","name":"VWI Hochschulgruppe Hannover e.V.","uni":"Leibniz Universität Hannover","addr":"Königsworther Platz 1, 30167 Hannover","lat":52.3791,"lon":9.7236,"region":"GruNo","web":"https://vwi-hannover.de/","since":2004},{"slug":"hg-hdm-stuttgart","city":"Stuttgart HdM","name":"VWI Hochschulgruppe Stuttgart HdM e.V.","uni":"Hochschule der Medien Stuttgart","addr":"Nobelstraße 10, 70569 Stuttgart","lat":48.7408,"lon":9.1004,"region":"SWeK","web":"https://hdm-stuttgart.vwi.org/","since":2020},{"slug":"hg-heidenheim","city":"Heidenheim","name":"VWI Hochschulgruppe Heidenheim e.V.","uni":"DHBW Heidenheim","addr":"Marienstraße 20, 89518 Heidenheim","lat":48.682,"lon":10.1545,"region":"SWeK","web":"https://www.linkedin.com/company/vwi-hochschulgruppe-heidenheim-e-v/","since":2014},{"slug":"hg-ilmenau","city":"Ilmenau","name":"VWI/ESTIEM Hochschulgruppe Ilmenau (SWING an der TU Ilmenau e.V.)","uni":"Technische Universität Ilmenau","addr":"Prof.-Philippow-Straße 4b, 98693 Ilmenau","lat":50.6796,"lon":10.9363,"region":"NeO","web":"http://www.swing.tu-ilmenau.de/","estiem":true,"since":1994},{"slug":"hg-kaiserslautern","city":"Kaiserslautern","name":"VWI/ESTIEM Hochschulgruppe Kaiserslautern e.V.","uni":"RPTU Kaiserslautern-Landau","addr":"Erwin-Schrödinger Straße, 67653 Kaiserslautern","lat":49.424,"lon":7.7563,"region":"SWeK","web":"http://www.vwi-kl.de/","estiem":true,"since":1985},{"slug":"hg-karlsruhe","city":"Karlsruhe","name":"VWI/ESTIEM Hochschulgruppe Karlsruhe e.V.","uni":"Karlsruher Institut für Technologie (KIT)","addr":"Waldhornstraße 27, 76131 Karlsruhe","lat":49.0089,"lon":8.4113,"region":"SWeK","web":"http://www.vwi-karlsruhe.de/","estiem":true,"since":1997},{"slug":"hg-kassel","city":"Kassel","name":"VWI Hochschulgruppe Kassel e.V.","uni":"Universität Kassel","addr":"Nora-Platiel-Straße 4, 34117 Kassel","lat":51.3223,"lon":9.504,"region":"GruNo","web":"https://kassel.vwi.org/","since":2004},{"slug":"hg-kempten","city":"Kempten","name":"VWI Hochschulgruppe Kempten e.V.","uni":"Hochschule Kempten","addr":"Bahnhofsstraße 61, 87435 Kempten","lat":47.7156,"lon":10.313,"region":"SOKo","web":"https://www.vwi-kempten.de/"},{"slug":"hg-landshut","city":"Landshut","name":"VWI Hochschulgruppe Landshut (WIngLA e.V.)","uni":"Hochschule Landshut","addr":"Am Lurzenhof 1, 84036 Landshut","lat":48.5557,"lon":12.1966,"region":"SOKo","web":"http://www.wingla.de/","since":2002},{"slug":"hg-magdeburg","city":"Magdeburg","name":"VWI Hochschulgruppe Magdeburg e.V.","uni":"Otto-von-Guericke-Universität Magdeburg","addr":"Universitätsplatz 2, 39106 Magdeburg","lat":52.1399,"lon":11.6411,"region":"GruNo","web":"http://www.vwi-magdeburg.de/","since":2002},{"slug":"hg-mainz","city":"Mainz","name":"VWI Hochschulgruppe StudiWing Mainz e.V.","uni":"Hochschule Mainz","addr":"Holzstraße 36, 55116 Mainz","lat":49.997,"lon":8.2796,"region":"SWeK","web":"http://mainz.vwi.org/","since":2021},{"slug":"hg-mannheim","city":"Mannheim","name":"VWI Hochschulgruppe Mannheim e.V.","uni":"Hochschule Mannheim","region":"SWeK","web":"https://www.instagram.com/vwi_mannheim/"},{"slug":"hg-muenchen-vwi-estiem-hochschulgruppe-muenchen-e-v","city":"München","name":"VWI/ESTIEM Hochschulgruppe München e.V.","uni":"Hochschule München","addr":"Lothstraße 64, 80335 München","lat":48.1546,"lon":11.5567,"region":"SOKo","web":"https://muenchen.vwi.org/","estiem":true,"since":1990},{"slug":"hg-niederrhein","city":"Niederrhein","name":"VWI Hochschulgruppe Niederrhein e.V.","uni":"Hochschule Niederrhein","addr":"Reinarzstraße 49, 47805 Krefeld","lat":51.3163,"lon":6.5707,"region":"UWe","web":"https://www.linkedin.com/company/vwi-hochschulgruppe-niederrhein-e-v/","since":2023},{"slug":"hg-pforzheim","city":"Pforzheim","name":"VWI Hochschulgruppe Pforzheim e.V.","uni":"Hochschule Pforzheim","addr":"Tiefenbronner Straße 65, 75175 Pforzheim","lat":48.8787,"lon":8.7166,"region":"SWeK","web":"https://pforzheim.vwi.org/","since":2007},{"slug":"hg-rostock","city":"Rostock","name":"VWI Hochschulgruppe Rostock e.V.","uni":"Universität Rostock","addr":"Ulmenstraße 69, 18057 Rostock","lat":54.0872,"lon":12.1082,"region":"NeO","web":"https://rostock.vwi.org/","since":2002},{"slug":"hg-siegen","city":"Siegen","name":"VWI/ESTIEM Hochschulgruppe Siegen e.V.","uni":"Universität Siegen","addr":"Paul-Bonatz-Straße 9-11, 57068 Siegen","lat":50.9035,"lon":8.0308,"region":"UWe","web":"http://www.vwi-siegen.de/","estiem":true,"since":1994},{"slug":"hg-stuttgart","city":"Stuttgart","uni":"Hochschule für Technik Stuttgart","addr":"Schellingstraße 24, 70174 Stuttgart","lat":48.7803,"lon":9.1724,"region":"SWeK","web":"https://vwi-stuttgart.com/","since":2010}];
+const GROUPS = [{"slug":"hg-aachen","city":"Aachen","name":"VWI/ESTIEM Hochschulgruppe Aachen e.V.","uni":"RWTH Aachen","addr":"Templergraben 55, 52056 Aachen","lat":50.7784,"lon":6.0775,"region":"UWe","web":"https://www.vwi-aachen.de/","estiem":true,"since":2004},{"slug":"hg-ansbach","city":"Ansbach","name":"VWI Hochschulgruppe Ansbach e.V.","uni":"Hochschule Ansbach","addr":"Residenzstraße 8, 91522 Ansbach","lat":49.3004,"lon":10.5719,"region":"SOKo","web":"https://ansbach.vwi.org/","since":2005},{"slug":"hg-augsburg","city":"Augsburg","name":"VWI Hochschulgruppe Augsburg e.V.","uni":"Universität Augsburg","addr":"Universitätsstraße 2, 86159 Augsburg","lat":48.3339,"lon":10.8967,"region":"SOKo","web":"https://vwi-augsburg.de/","since":2014},{"slug":"hg-bayreuth","city":"Bayreuth","name":"VWI Hochschulgruppe Bayreuth e.V.","uni":"Universität Bayreuth","addr":"Universitätsstraße 30, FAN B, 95447 Bayreuth","lat":49.9273,"lon":11.5816,"region":"SOKo","web":"https://bayreuth.vwi.org/","since":2014},{"slug":"hg-berlin","city":"Berlin","name":"VWI/ESTIEM Hochschulgruppe Berlin (AG WiIng e.V.)","uni":"Technische Universität Berlin","addr":"Straße des 17. Juni 145, 10623 Berlin","lat":52.5123,"lon":13.3244,"region":"NeO","web":"https://agwiing.de/","estiem":true,"since":1980},{"slug":"hg-bielefeld-1","city":"Braunschweig","name":"VWI/ESTIEM Hochschulgruppe Braunschweig e.V.","uni":"Technische Universität Braunschweig","addr":"Pockelsstraße 14, 38106 Braunschweig","lat":52.2735,"lon":10.5297,"region":"GruNo","web":"https://www.vwi-braunschweig.de/","estiem":true,"since":1993},{"slug":"hg-bielefeld","city":"Bielefeld","name":"VWI Hochschulgruppe Bielefeld e.V.","uni":"Hochschule Bielefeld","addr":"Wattstraße 22, 33613 Bielefeld","lat":52.0505,"lon":8.5304,"region":"UWe","web":"https://vwi-bielefeld.de/","since":2015},{"slug":"hg-bremen","city":"Bremen","name":"VWI/ESTIEM Hochschulgruppe Bremen e.V.","uni":"Universität Bremen","addr":"Werderstraße 73, 28199 Bremen","lat":53.0695,"lon":8.8069,"region":"GruNo","web":"https://bremen.vwi.org/","estiem":true,"since":2000},{"slug":"hg-bucure-ti","city":"București","name":"VWI/ESTIEM Hochschulgruppe Bukarest","uni":"Universitatea Politehnica din București","addr":"Splaiul Independenței 313, 060033 Bukarest","lat":44.4438,"lon":26.0533,"region":"SOKo","estiem":true,"since":2001},{"slug":"hg-chemnitz","city":"Chemnitz","name":"VWI Hochschulgruppe Chemnitz e.V.","uni":"Technische Universität Chemnitz","addr":"Reichenhainer Str. 51 / 107, 09126 Chemnitz","lat":50.8164,"lon":12.9305,"region":"NeO","web":"https://chemnitz.vwi.org/","since":2004},{"slug":"hg-cottbus","city":"Cottbus","name":"VWI Hochschulgruppe Cottbus e.V.","uni":"BTU Cottbus-Senftenberg","addr":"Erich-Weinert-Straße 1, 03046 Cottbus","lat":51.764,"lon":14.3258,"region":"NeO","web":"https://vwi-cottbus.net/","since":1993},{"slug":"hg-darmstadt","city":"Darmstadt","name":"VWI/ESTIEM Hochschulgruppe Darmstadt e.V.","uni":"Technische Universität Darmstadt","addr":"Hochschulstraße 1, 64289 Darmstadt","lat":49.8769,"lon":8.6566,"region":"SWeK","web":"https://vwi-darmstadt.de/","estiem":true,"since":1989},{"slug":"hg-deggendorf","city":"Deggendorf","name":"VWI Hochschulgruppe Deggendorf e.V.","uni":"Technische Hochschule Deggendorf","addr":"Dieter-Görlitz-Platz 1, 94469 Deggendorf","lat":48.8295,"lon":12.9534,"region":"SOKo","web":"https://vwi-deggendorf.de/","since":2009},{"slug":"hg-dortmund","city":"Dortmund","name":"VWI/ESTIEM Hochschulgruppe Dortmund e.V.","uni":"Technische Universität Dortmund","addr":"Leonhard-Euler-Straße 2, 44227 Dortmund","lat":51.4932,"lon":7.4109,"region":"UWe","web":"https://dortmund.vwi.org/","estiem":true,"since":2004},{"slug":"hg-dresden","city":"Dresden","name":"VWI/ESTIEM Hochschulgruppe Dresden e.V.","uni":"Technische Universität Dresden","addr":"Helmholtzstraße 10, 01069 Dresden","lat":51.0293,"lon":13.7228,"region":"NeO","web":"https://vwi-dresden.de/","estiem":true,"since":1993},{"slug":"hg-duisburg-essen","city":"Duisburg-Essen","name":"VWI Hochschulgruppe Duisburg-Essen e.V.","uni":"Universität Duisburg-Essen","addr":"Lotharstraße 1, 47057 Duisburg","lat":51.4323,"lon":6.8016,"region":"UWe","web":"https://duisburg-essen.vwi.org/","since":2010},{"slug":"hg-erlangen-nuernberg","city":"Erlangen-Nürnberg","name":"VWI-Hochschulgruppe Erlangen-Nürnberg e.V.","uni":"Friedrich-Alexander-Universität Erlangen-Nürnberg","addr":"Cauerstraße 7, 91058 Erlangen","lat":49.5731,"lon":11.0289,"region":"SOKo","web":"http://www.vwi-erlangen.de/","since":2005},{"slug":"hg-esslingen","city":"Esslingen","name":"VWI Hochschulgruppe Esslingen e.V.","uni":"Hochschule Esslingen, Campus Göppingen","addr":"Robert-Bosch-Straße 1, 73037 Göppingen","lat":48.6976,"lon":9.656,"region":"SWeK","web":"http://www.vwi-esslingen.de/","since":2005,"note":"esslingen"},{"slug":"hg-friedrichshafen","city":"Friedrichshafen","name":"VWI Hochschulgruppe Friedrichshafen e.V.","uni":"DHBW Ravensburg, Campus Friedrichshafen","addr":"Fallenbrunnen 2, 88045 Friedrichshafen","lat":47.665,"lon":9.4477,"region":"SOKo","web":"https://www.linkedin.com/company/vwi-hochschulgruppe-friedrichshafen-e-v/","since":2010},{"slug":"hg-fulda","city":"Fulda","name":"VWI Hochschulgruppe Fulda e.V.","uni":"Hochschule Fulda","addr":"Leipziger Straße 123, 36069 Fulda","lat":50.5655,"lon":9.6885,"region":"SWeK","web":"https://vwi-fulda.org/","since":2010},{"slug":"hg-hamburg","city":"Hamburg","name":"VWI/ESTIEM Hochschulgruppe Hamburg e.V.","uni":"Universität Hamburg","addr":"Von-Melle-Park 5, 20146 Hamburg","lat":53.5653,"lon":9.9838,"region":"GruNo","web":"https://www.linkedin.com/company/vwi-estiem-hamburg/","estiem":true,"since":2023},{"slug":"hg-hannover","city":"Hannover","name":"VWI Hochschulgruppe Hannover e.V.","uni":"Leibniz Universität Hannover","addr":"Königsworther Platz 1, 30167 Hannover","lat":52.3791,"lon":9.7236,"region":"GruNo","web":"https://vwi-hannover.de/","since":2004},{"slug":"hg-hdm-stuttgart","city":"Stuttgart HdM","name":"VWI Hochschulgruppe Stuttgart HdM e.V.","uni":"Hochschule der Medien Stuttgart","addr":"Nobelstraße 10, 70569 Stuttgart","lat":48.7408,"lon":9.1004,"region":"SWeK","web":"https://hdm-stuttgart.vwi.org/","since":2020},{"slug":"hg-heidenheim","city":"Heidenheim","name":"VWI Hochschulgruppe Heidenheim e.V.","uni":"DHBW Heidenheim","addr":"Marienstraße 20, 89518 Heidenheim","lat":48.682,"lon":10.1545,"region":"SWeK","web":"https://www.linkedin.com/company/vwi-hochschulgruppe-heidenheim-e-v/","since":2014},{"slug":"hg-ilmenau","city":"Ilmenau","name":"VWI/ESTIEM Hochschulgruppe Ilmenau (SWING an der TU Ilmenau e.V.)","uni":"Technische Universität Ilmenau","addr":"Prof.-Philippow-Straße 4b, 98693 Ilmenau","lat":50.6796,"lon":10.9363,"region":"NeO","web":"http://www.swing.tu-ilmenau.de/","estiem":true,"since":1994},{"slug":"hg-kaiserslautern","city":"Kaiserslautern","name":"VWI/ESTIEM Hochschulgruppe Kaiserslautern e.V.","uni":"RPTU Kaiserslautern-Landau","addr":"Erwin-Schrödinger Straße, 67653 Kaiserslautern","lat":49.424,"lon":7.7563,"region":"SWeK","web":"http://www.vwi-kl.de/","estiem":true,"since":1985},{"slug":"hg-karlsruhe","city":"Karlsruhe","name":"VWI/ESTIEM Hochschulgruppe Karlsruhe e.V.","uni":"Karlsruher Institut für Technologie (KIT)","addr":"Waldhornstraße 27, 76131 Karlsruhe","lat":49.0089,"lon":8.4113,"region":"SWeK","web":"http://www.vwi-karlsruhe.de/","estiem":true,"since":1997},{"slug":"hg-kassel","city":"Kassel","name":"VWI Hochschulgruppe Kassel e.V.","uni":"Universität Kassel","addr":"Nora-Platiel-Straße 4, 34117 Kassel","lat":51.3223,"lon":9.504,"region":"GruNo","web":"https://kassel.vwi.org/","since":2004},{"slug":"hg-kempten","city":"Kempten","name":"VWI Hochschulgruppe Kempten e.V.","uni":"Hochschule Kempten","addr":"Bahnhofsstraße 61, 87435 Kempten","lat":47.7156,"lon":10.313,"region":"SOKo","web":"https://www.vwi-kempten.de/"},{"slug":"hg-landshut","city":"Landshut","name":"VWI Hochschulgruppe Landshut (WIngLA e.V.)","uni":"Hochschule Landshut","addr":"Am Lurzenhof 1, 84036 Landshut","lat":48.5557,"lon":12.1966,"region":"SOKo","web":"http://www.wingla.de/","since":2002},{"slug":"hg-magdeburg","city":"Magdeburg","name":"VWI Hochschulgruppe Magdeburg e.V.","uni":"Otto-von-Guericke-Universität Magdeburg","addr":"Universitätsplatz 2, 39106 Magdeburg","lat":52.1399,"lon":11.6411,"region":"GruNo","web":"http://www.vwi-magdeburg.de/","since":2002},{"slug":"hg-mainz","city":"Mainz","name":"VWI Hochschulgruppe StudiWing Mainz e.V.","uni":"Hochschule Mainz","addr":"Holzstraße 36, 55116 Mainz","lat":49.997,"lon":8.2796,"region":"SWeK","web":"http://mainz.vwi.org/","since":2021},{"slug":"hg-mannheim","city":"Mannheim","name":"VWI Hochschulgruppe Mannheim e.V.","uni":"Hochschule Mannheim","region":"SWeK","web":"https://www.instagram.com/vwi_mannheim/","lat":49.4706,"lon":8.4826,"note":"mannheim"},{"slug":"hg-muenchen-vwi-estiem-hochschulgruppe-muenchen-e-v","city":"München","name":"VWI/ESTIEM Hochschulgruppe München e.V.","uni":"Hochschule München","addr":"Lothstraße 64, 80335 München","lat":48.1546,"lon":11.5567,"region":"SOKo","web":"https://muenchen.vwi.org/","estiem":true,"since":1990},{"slug":"hg-niederrhein","city":"Niederrhein","name":"VWI Hochschulgruppe Niederrhein e.V.","uni":"Hochschule Niederrhein","addr":"Reinarzstraße 49, 47805 Krefeld","lat":51.3163,"lon":6.5707,"region":"UWe","web":"https://www.linkedin.com/company/vwi-hochschulgruppe-niederrhein-e-v/","since":2023},{"slug":"hg-pforzheim","city":"Pforzheim","name":"VWI Hochschulgruppe Pforzheim e.V.","uni":"Hochschule Pforzheim","addr":"Tiefenbronner Straße 65, 75175 Pforzheim","lat":48.8787,"lon":8.7166,"region":"SWeK","web":"https://pforzheim.vwi.org/","since":2007},{"slug":"hg-rostock","city":"Rostock","name":"VWI Hochschulgruppe Rostock e.V.","uni":"Universität Rostock","addr":"Ulmenstraße 69, 18057 Rostock","lat":54.0872,"lon":12.1082,"region":"NeO","web":"https://rostock.vwi.org/","since":2002},{"slug":"hg-siegen","city":"Siegen","name":"VWI/ESTIEM Hochschulgruppe Siegen e.V.","uni":"Universität Siegen","addr":"Paul-Bonatz-Straße 9-11, 57068 Siegen","lat":50.9035,"lon":8.0308,"region":"UWe","web":"http://www.vwi-siegen.de/","estiem":true,"since":1994},{"slug":"hg-stuttgart","city":"Stuttgart","uni":"Hochschule für Technik Stuttgart","addr":"Schellingstraße 24, 70174 Stuttgart","lat":48.7803,"lon":9.1724,"region":"SWeK","web":"https://vwi-stuttgart.com/","since":2010}];
 
 // Regionalgruppen laut vwi.org/gruppen/kategorien/regionalgruppen und den Seiten auf der VWI-Karte, Dez. 2026.
 // Die RGn sind Flächenregionen nach Postleitzahl; ihre Grenzen sind nicht veröffentlicht. Punkt = Ort auf der VWI-Karte (RG România: Stadtmitte Bukarest).
@@ -424,7 +426,7 @@ const I18N = {
 
 /* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 const hashParts = () => (location.hash || "").slice(1).toLowerCase().split(/[-,&+]/).filter(Boolean);
 function pickLang() {
@@ -436,7 +438,7 @@ function pickLang() {
 let LANG = pickLang();
 function t(key, vars) {
   let s = I18N[LANG][key] ?? I18N.de[key] ?? key;
-  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace("{" + k + "}", v);
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace("{" + k + "}", () => v);
   return s;
 }
 const cache = {};
@@ -461,8 +463,6 @@ function webLabel(u) {
 GROUPS.forEach((d, i) => {
   d.id = i; d.kind = "hg"; d.key = "hg" + i;
   d.abroad = d.slug === "hg-bucure-ti";
-  if (d.slug === "hg-mannheim") { d.lat = 49.4706; d.lon = 8.4826; d.note = "mannheim"; }
-  if (d.slug === "hg-esslingen") d.note = "esslingen";
 });
 RGS.forEach((d, i) => { d.id = i; d.kind = "rg"; d.key = "rg" + i; d.region = null; d.abroad = !!d.abroad; });
 const REGION_NAMES = Object.keys(REGIONS);
@@ -470,8 +470,9 @@ const state = {
   view: "hg", pick: new Set(), estiem: false, q: "", sort: "region", sel: null,
   home: { hg: GROUPS.find(d => d.city === "Darmstadt").id, rg: RGS.find(d => d.slug === "rg-suedhessen").id }
 };
-{ const h = store.get("vwi-map-home"); if (h !== null && GROUPS[+h]) state.home.hg = +h; }
-{ const h = store.get("vwi-map-home-rg"); if (h !== null && RGS[+h]) state.home.rg = +h; }
+// Nach Kürzel gespeichert, damit die Wahl Änderungen an der Liste übersteht
+state.home.hg = GROUPS.find(d => d.slug === store.get("vwi-map-home-hg-slug"))?.id ?? state.home.hg;
+state.home.rg = RGS.find(d => d.slug === store.get("vwi-map-home-rg-slug"))?.id ?? state.home.rg;
 { const hp = hashParts(); if (hp.includes("rg")) state.view = "rg"; else if (hp.includes("hg")) state.view = "hg"; else if (store.get("vwi-map-view") === "rg") state.view = "rg"; }
 if (state.view === "rg") state.sort = "abc";
 const isHG = () => state.view === "hg";
@@ -568,7 +569,9 @@ function markerJoin(g, data) {
   });
 }
 
-function render() {
+// keepView: same centre and zoom level after a resize or language change
+function render(keepView = false) {
+  const centre = keepView && projection && W && H ? projection.invert(curT.invert([W / 2, H / 2])) : null;
   W = wrap.clientWidth; H = wrap.clientHeight;
   if (!W || !H) return;
   const narrow = W < 560;
@@ -610,7 +613,12 @@ function render() {
     .each(function (d) { const [x, y] = projection([d.lon, d.lat]); d.x = x; d.y = y; })
     .select("text").text(d => shortName(d));
 
-  svg.call(zoom.transform, d3.zoomIdentity);
+  let view = d3.zoomIdentity;
+  if (centre) {
+    const [x, y] = projection(centre);
+    view = view.translate(W / 2 - curT.k * x, H / 2 - curT.k * y).scale(curT.k);
+  }
+  svg.call(zoom.transform, view);
   updateMap();
 }
 
@@ -694,10 +702,11 @@ function placeRegionLabels() {
   svg.classed("zoomed", curT.k >= 1.8 || curT.k < .85);
 }
 
+const hasLabel = d => d.id === state.sel || (d.id === state.home[state.view] && W >= 560) || (isHG() && state.estiem && visible(d));
 function updateMap() {
   const all = svg.selectAll("g.hg");
   all.classed("dim", d => !visible(d))
-    .classed("show-label", d => d.id === state.sel || (d.id === state.home[state.view] && W >= 560) || (isHG() && state.estiem && visible(d)));
+    .classed("show-label", hasLabel);
   gMarks.selectAll("g.hg").filter(d => isFiltered() && visible(d)).raise();
   gMarks.selectAll("g.hg").filter(d => d.id === state.home[state.view] || d.id === state.sel).raise();
   styleMarkers(); styleAreas(); placeRegionLabels(); placeOffmap();
@@ -825,7 +834,7 @@ function renderList() {
   $("list").querySelectorAll(".item").forEach(b => {
     const d = items[+b.dataset.id];
     b.onclick = () => openDetail(d.id, true);
-    b.onmouseenter = () => { showTip(d); svg.selectAll("g.hg").classed("show-label", x => x.id === d.id || x.id === state.sel || (x.id === state.home[state.view] && W >= 560) || (x.abroad && visible(x))); };
+    b.onmouseenter = () => { showTip(d); svg.selectAll("g.hg").classed("show-label", x => x.id === d.id || hasLabel(x)); };
     b.onmouseleave = () => { hideTip(); updateMap(); };
   });
   const total = items.length, key = isHG() ? "countHG" : "countRG";
@@ -859,7 +868,7 @@ const GROUP_LOGOS = new Set(["hg-aachen", "hg-ansbach", "hg-augsburg", "hg-bayre
 function renderDetail() {
   const items = ITEMS(), d = items[state.sel], h = home(), isHome = d.id === h.id, hg = d.kind === "hg";
   const nearest = items.filter(x => x.id !== d.id).map(x => ({ x, k: km(d, x) })).sort((a, b) => a.k - b.k)[0];
-  let acts = "", head = "", facts = "";
+  let acts = "", head = "", facts = "", tail = "";
   if (hg) {
     const R = REGIONS[d.region], w = d.web ? webLabel(d.web) : null;
     acts = w ? linkAct(d.web, w.kind, w.text, true) : `<div class="nolink">${esc(t("noWeb"))}</div>`;
@@ -871,7 +880,7 @@ function renderDetail() {
     facts = `${d.uni ? `<div><dt>${esc(t("uni"))}</dt><dd>${esc(d.uni)}</dd></div>` : ""}
       ${d.addr ? `<div><dt>${esc(t("address"))}</dt><dd>${esc(d.addr)}</dd></div>` : ""}
       ${d.since ? `<div><dt>${esc(t("founded"))}</dt><dd class="num">${d.since}</dd></div>` : ""}`;
-    var tail = `<div><dt>${esc(t("koho"))}</dt><dd>${esc(R.koho)}${copyRow(R.mail, 0)}</dd></div>
+    tail = `<div><dt>${esc(t("koho"))}</dt><dd>${esc(R.koho)}${copyRow(R.mail, 0)}</dd></div>
       <div><dt>${esc(t("region"))}</dt><dd>${esc(R.long)} · ${esc(t("groupCount", { n: GROUPS.filter(x => x.region === d.region).length }))} <button type="button" class="linkbtn" id="showRegion" style="display:block;margin-top:2px">${esc(t("showRegion"))}</button></dd></div>`;
   } else {
     acts = d.li ? linkAct(d.li, t("liGroup"), t("liGroupV"), true) : `<div class="nolink">${esc(t("noLi"))}</div>`;
@@ -881,7 +890,7 @@ function renderDetail() {
       <h2 class="d-title">${esc(title(d))}</h2><p class="d-sub">${esc(t("rgArea", { a: areaOf(d) }))}</p>`;
     facts = `<div><dt>${esc(t("area"))}</dt><dd>${esc(areaOf(d))}</dd></div>
       <div><dt>${esc(t("place"))}</dt><dd>${esc(d.city)}</dd></div>`;
-    var tail = `<div><dt>${esc(t("contact"))}</dt><dd>${esc(t("office"))}${copyRow("info@vwi.org", 0)}</dd></div>`;
+    tail = `<div><dt>${esc(t("contact"))}</dt><dd>${esc(t("office"))}${copyRow("info@vwi.org", 0)}</dd></div>`;
   }
   $("detail").innerHTML = `
     <button type="button" class="back" id="back">← ${esc(t("back"))}</button>
@@ -921,7 +930,7 @@ function renderHomeSel() {
 }
 function setHome(id) {
   state.home[state.view] = id; homeSel.value = id;
-  store.set(isHG() ? "vwi-map-home" : "vwi-map-home-rg", id);
+  store.set(`vwi-map-home-${state.view}-slug`, home().slug);
   renderLegend(); renderList(); updateMap(); if (state.sel !== null) renderDetail();
 }
 homeSel.onchange = () => setHome(+homeSel.value);
@@ -960,7 +969,7 @@ function applyStatic() {
 }
 function setLang(l) {
   LANG = l; store.set("vwi-map-lang", l);
-  applyStatic(); renderStats(); renderHomeSel(); renderLegend(); refresh(); render();
+  applyStatic(); renderStats(); renderHomeSel(); renderLegend(); renderRegions(); renderList(); render(true);
   if (state.sel !== null) renderDetail();
 }
 $("lDE").onclick = () => setLang("de");
@@ -972,11 +981,15 @@ function setView(v) {
   store.set("vwi-map-view", v);
   try { history.replaceState(null, "", "#" + v); } catch (e) {}
   $("detail").hidden = true; $("viewList").hidden = false; $("list").hidden = false;
-  hideTip(); applyStatic(); renderStats(); renderHomeSel(); renderLegend(); render(); refresh();
+  hideTip(); applyStatic(); renderStats(); renderHomeSel(); renderLegend(); renderRegions(); renderList(); render();
 }
 $("vHG").onclick = () => setView("hg");
 $("vRG").onclick = () => setView("rg");
-window.addEventListener("hashchange", () => { const hp = hashParts(); if (hp.includes("rg")) setView("rg"); else if (hp.includes("hg")) setView("hg"); });
+window.addEventListener("hashchange", () => {
+  const parts = hashParts(), lang = parts.find(x => I18N[x]), view = parts.find(x => x === "hg" || x === "rg");
+  if (lang && lang !== LANG) setLang(lang);
+  if (view) setView(view);
+});
 
 applyStatic();
 renderStats();
@@ -984,7 +997,11 @@ renderHomeSel();
 renderLegend();
 refresh();
 render();
-let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(render, 120); }).observe(wrap);
+let resizeTimer;
+new ResizeObserver(() => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (wrap.clientWidth !== W || wrap.clientHeight !== H) render(true); }, 120);
+}).observe(wrap);
 </script>
 
 </body></html>

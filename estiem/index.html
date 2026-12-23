@@ -1,8 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.d-logo { margin: 10px 0 2px; padding: 8px 12px; background: #fff; border-radius: 8px; width: max-content; max-width: 100%; }
-.d-logo img { display: block; max-height: 54px; max-width: 240px; }
-</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ESTIEM Local Groups</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Interactive map of all ESTIEM Local Groups with regions, contacts and distances.">
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600;700&family=Roboto+Condensed:ital,wght@1,700;1,800&family=Roboto:wght@400;500;600;700&display=swap">
@@ -34,7 +37,7 @@
   --panel-w: 372px;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     --band: #133d2d; --band-ink: #ffffff; --band-muted: rgba(255,255,255,.7);
     --bg: #0a1510; --panel: #0f1d16; --sea: #0b1712; --land: #1e5a42; --land-line: rgba(4,14,9,.8);
     --ink: #e7f0eb; --muted: #93aa9d; --line: #1d3027; --field: #14251c;
@@ -43,16 +46,11 @@
     --shadow: 0 4px 18px rgba(0,0,0,.5); color-scheme: dark;
   }
 }
-:root[data-theme="dark"] {
-  --band: #133d2d; --band-ink: #ffffff; --band-muted: rgba(255,255,255,.7);
-  --bg: #0a1510; --panel: #0f1d16; --sea: #0b1712; --land: #1e5a42; --land-line: rgba(4,14,9,.8);
-  --ink: #e7f0eb; --muted: #93aa9d; --line: #1d3027; --field: #14251c;
-  --accent: #56bb8b; --accent-ink: #08140e; --accent-soft: #16291f;
-  --orange: #ff9a2e; --orange-ink: #ffb466; --marker-line: #ffffff; --halo: #0b1712;
-  --shadow: 0 4px 18px rgba(0,0,0,.5); color-scheme: dark;
-}
 
 * { box-sizing: border-box; }
+:root { padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 14px; line-height: 1.4; }
@@ -222,8 +220,13 @@ svg.zoomed .rlabel, .rlabel.off { opacity: 0; }
 @media (max-width: 380px) { .regions { grid-template-columns: 1fr; } }
 @media (min-width: 861px) and (max-width: 1180px) { .stats { display: none; } .brand { font-size: 23px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
 
+/* Logo in the detail view */
+.d-logo { margin: 10px 0 2px; padding: 8px 12px; background: #fff; border-radius: 8px; width: max-content; max-width: 100%; }
+.d-logo img { display: block; max-height: 54px; max-width: 240px; }
+</style>
+</head>
+<body>
 <div class="app">
   <header class="band">
     <h1 class="brand disp">ESTIEM <span class="lg">Local Groups</span></h1>
@@ -441,7 +444,7 @@ function pickLang() {
 let LANG = pickLang();
 function t(key, vars) {
   let s = (I18N[LANG] && I18N[LANG][key]) ?? I18N.en[key] ?? key;
-  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace("{" + k + "}", v);
+  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace("{" + k + "}", () => v);
   return s;
 }
 const intlCache = {};
@@ -458,10 +461,11 @@ const coll = () => intlCache["c" + LANG] || (intlCache["c" + LANG] = new Intl.Co
 
 const REGION_NAMES = Object.keys(REGIONS);
 const state = { regions: new Set(REGION_NAMES), q: "", sort: "region", sel: null, home: LGS.find(d => d.name === "Darmstadt").id };
-try { const h = localStorage.getItem("estiem-home-v2"); if (h !== null && LGS[+h]) state.home = +h; } catch (e) {}
+// Stored by name, so the choice survives changes to the list
+try { const h = localStorage.getItem("estiem-home-v3"); state.home = LGS.find(d => d.name === h)?.id ?? state.home; } catch (e) {}
 
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function km(a, b) {
   const R = 6371, t = Math.PI / 180;
   const dLat = (b.lat - a.lat) * t, dLon = (b.lon - a.lon) * t;
@@ -530,7 +534,9 @@ svg.call(zoom).on("dblclick.zoom", null);
 })();
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function render() {
+// keepView: same centre and zoom level after a resize or language change
+function render(keepView = false) {
+  const centre = keepView && projection && W && H ? projection.invert(curT.invert([W / 2, H / 2])) : null;
   W = wrap.clientWidth; H = wrap.clientHeight;
   if (!W || !H) return;
   svg.attr("viewBox", `0 0 ${W} ${H}`);
@@ -558,7 +564,12 @@ function render() {
     return g;
   }).each(function (d) { const [x, y] = projection([d.lon, d.lat]); d.x = x; d.y = y; });
 
-  svg.call(zoom.transform, d3.zoomIdentity);
+  let view = d3.zoomIdentity;
+  if (centre) {
+    const [x, y] = projection(centre);
+    view = view.translate(W / 2 - curT.k * x, H / 2 - curT.k * y).scale(curT.k);
+  }
+  svg.call(zoom.transform, view);
   updateMap();
 }
 
@@ -743,7 +754,7 @@ function renderHomeSel() {
 }
 homeSel.onchange = () => {
   state.home = +homeSel.value;
-  try { localStorage.setItem("estiem-home-v2", state.home); } catch (e) {}
+  try { localStorage.setItem("estiem-home-v3", LGS[state.home].name); } catch (e) {}
   $("legendHome").textContent = LGS[state.home].name;
   renderList(); updateMap(); if (state.sel !== null) renderDetail();
 };
@@ -803,7 +814,11 @@ renderStats();
 renderHomeSel();
 refresh();
 render();
-let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(render, 120); }).observe(wrap);
+let resizeTimer;
+new ResizeObserver(() => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (wrap.clientWidth !== W || wrap.clientHeight !== H) render(true); }, 120);
+}).observe(wrap);
 </script>
 
 </body></html>
