@@ -16,7 +16,7 @@ Interactive maps of student network groups, built as static pages.
 There is no backend, and there are two kinds of maps:
 
 - `estiem/`, `iaeste/`, `vwi/` and `vwi-partner/` are single HTML files with their data and geometry built in. Each keeps the look of its association.
-- `netzwerk/`, `verbaende/`, `vdi/` and `boersen/` share one look and the code in `lib/`: `karte.js` and `karte.css` (map, points, labels, card), `vereinskarte.js` and `vereinskarte.css` (list next to a map, for VDI and BVH), the geometry, and d3 in `lib/vendor/`.
+- `netzwerk/`, `verbaende/`, `vdi/` and `boersen/` share the code in `lib/`; `verbaende/` has its own dark look, the other three share one. In `lib/` are `karte.js` and `karte.css` (map, points, labels, card), `vereinskarte.js` and `vereinskarte.css` (list next to a map, for VDI and BVH), the geometry, and d3 in `lib/vendor/`.
 
 Only `vwi-partner/` has a build step (Rust, see [its README](vwi-partner/README.md)); its built files are committed.
 
