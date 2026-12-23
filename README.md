@@ -1,6 +1,6 @@
 # LG Maps
 
-Interactive maps of student network groups, built as single self-contained HTML files.
+Interactive maps of student network groups, built as static pages.
 
 | Map | Live | File |
 | --- | --- | --- |
@@ -13,9 +13,14 @@ Interactive maps of student network groups, built as single self-contained HTML 
 | VDI Bezirksvereine (Germany) | https://subsample.github.io/LG-maps/vdi/ | `vdi/index.html` |
 | Student investment clubs in the BVH (Germany and Austria) | https://subsample.github.io/LG-maps/boersen/ | `boersen/index.html` |
 
-Each map is one HTML file with its data and geometry built in. There is no backend. Only `vwi-partner/` has a build step (Rust, see [its README](vwi-partner/README.md)); its built files are committed.
+There is no backend, and there are two kinds of maps:
 
-Group logos sit in `logos/` and are loaded from there by the maps (`../logos/...`). If you host a map yourself, copy the `logos` folder next to the map folder; without it the maps still work and just show no logos. `logos/pruefen/` is a checklist page for reviewing the logos one by one.
+- `estiem/`, `iaeste/`, `vwi/` and `vwi-partner/` are single HTML files with their data and geometry built in. Each keeps the look of its association.
+- `netzwerk/`, `verbaende/`, `vdi/` and `boersen/` share one look and the code in `lib/`: `karte.js` and `karte.css` (map, points, labels, card), `vereinskarte.js` and `vereinskarte.css` (list next to a map, for VDI and BVH), the geometry, and d3 in `lib/vendor/`.
+
+Only `vwi-partner/` has a build step (Rust, see [its README](vwi-partner/README.md)); its built files are committed.
+
+Group logos sit in `logos/` and are loaded from there by the maps (`../logos/...`). If you host a map yourself, copy the `logos` folder next to the map folder (and `lib` for the four maps that need it); without it the maps still work and just show no logos. `logos/pruefen/` is a checklist page for reviewing the logos one by one.
 
 ## Embedding
 
@@ -35,17 +40,17 @@ Drop an iframe into the page, e.g. in an Elementor **HTML** widget:
 - Bucharest lies outside the map; a pointer at the map's edge shows the distance and zooms out to it.
 - The VWI's partner associations in Austria (WING) and Switzerland (VWI Schweiz) are named on the map, with links to their pages on vwi.org.
 - `verbaende/#wi`, `#ingenieure`, `#wiwi` and `#wissenschaft` open the tabs of the associations map.
-- `netzwerk/` holds a snapshot of the points of the other maps (as of 21.12.2026). After a bigger change to one of them, the overview needs a refresh. `netzwerk/#deutschland` and `#welt` open those views.
+- `netzwerk/` holds a snapshot of the points of the other maps in `netzwerk/daten.js`. After a change to one of them, run `node netzwerk/daten-bauen.mjs` to rebuild it. Nearby groups are drawn as one point with their number; the ring shows the share of each layer. `netzwerk/#deutschland` and `#welt` open those views.
 - `iaeste/#germany` opens the IAESTE map in the Germany view, `#world` in the world view.
 - `vdi/#darmstadt` and `boersen/#darmstadt` open those maps on the group responsible for Darmstadt.
-- The VDI and BVH maps reuse the geometry of the VWI map (German states and neighbouring countries).
-- When embedded, the plain mouse wheel and one-finger swipes scroll the host page. Zooming takes Ctrl/⌘ + scroll or two fingers. Add `?coop=0` to the URL to turn this off.
+- The VDI and BVH maps reuse the geometry of the VWI map (German states and neighbouring countries). World and Europe on the other two come from Natural Earth 50m, simplified.
+- When embedded, the plain mouse wheel and one-finger swipes scroll the host page. Zooming takes Ctrl/⌘ + scroll or two fingers. The four maps that use `lib/` also do this when opened directly on a page that scrolls. Add `?coop=0` to the URL to turn this off.
 
 ## Hosting it yourself
 
-You are welcome to host a copy on your own server, for example on estiem.org. Copy the folder (or just its `index.html`) to any static web host and point the iframe at it. Keep the `LICENSE` file or the copyright notice with it.
+You are welcome to host a copy on your own server, for example on estiem.org. Copy the folder (for ESTIEM, IAESTE and VWI just its `index.html`) to any static web host and point the iframe at it. Keep the `LICENSE` file or the copyright notice with it.
 
-The files load three things from external servers:
+`netzwerk/`, `verbaende/`, `vdi/`, `boersen/` and `vwi-partner/` load nothing from other servers. `estiem/`, `iaeste/` and `vwi/` load three things:
 
 - d3 7.9.0 from cdnjs.cloudflare.com
 - topojson-client 3.1.0 from cdn.jsdelivr.net
@@ -62,7 +67,7 @@ Not covered by this license:
 - **Names and logos.** The ESTIEM, IAESTE, VWI, VDI and BVH names and logos, and all group logos in `logos/` (including the IAESTE emblem shown in the IAESTE map and the VWI logo shown in the VWI map), belong to their organisations.
 - **Third-party components.** These keep their own licenses:
   - d3 and topojson-client: ISC license.
-  - World geometry: [Natural Earth](https://www.naturalearthdata.com/) (public domain), via the world-atlas package (ISC); the VWI map uses the 10m countries directly.
+  - World geometry: [Natural Earth](https://www.naturalearthdata.com/) (public domain), via the world-atlas package (ISC); the VWI map uses the 10m countries, `lib/geo-welt.js` the 50m ones.
   - German state and district outlines: from [deutschlandGeoJSON](https://github.com/isellsoap/deutschlandGeoJSON) (Unlicense), based on GADM.
   - Fonts from Google Fonts: SIL Open Font License.
 

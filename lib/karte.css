@@ -1,0 +1,67 @@
+/* Gemeinsamer Stil der Karten Netzwerk, Verbände, VDI und Börsenvereine: Farben, Karte, Punkte, Infokarte. */
+:root {
+  --bg: #f4f6f8; --panel: #fff; --ink: #14181f; --mute: #5a6372; --line: #dde2e8;
+  --sea: #eaf0f6; --land: #fbfbfc; --edge: #c9d0da; --home: #d9480f; --on-color: #fff;
+  --shadow: 0 6px 24px rgba(0, 0, 0, .14);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1018; --panel: #121a26; --ink: #e8edf5; --mute: #9aa6b8; --line: #223044;
+    --sea: #0e1622; --land: #1a2433; --edge: #2f3e55; --home: #ff8a4c; --on-color: #0b1018;
+    --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--c, var(--ink)); outline-offset: 2px; }
+
+/* Karte */
+.mapwrap { position: relative; overflow: hidden; background: var(--sea); }
+.mapwrap > svg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mapwrap > svg:active { cursor: grabbing; }
+.mapwrap.kooperativ > svg { touch-action: pan-x pan-y; }
+.land { fill: var(--land); stroke: var(--edge); stroke-width: .6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.grenze { fill: none; stroke: var(--edge); stroke-width: .8; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+
+/* Punkte: --c ist die Farbe der Gruppe */
+.punkt { cursor: pointer; outline: none; }
+.punkt circle, .punkt path { transition: r .15s; }
+.punkt .kern { fill: var(--c); stroke: var(--panel); stroke-width: 2; }
+.punkt .treffer { fill: transparent; stroke: none; }
+.punkt:hover .kern, .punkt.gewaehlt .kern { stroke: var(--ink); }
+.punkt:focus-visible .kern { stroke: var(--ink); stroke-width: 3; }
+.name { font-weight: 600; font-size: 12px; fill: var(--ink); paint-order: stroke; stroke: var(--land); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+.stern { fill: var(--home); stroke: var(--panel); stroke-width: 1.5; pointer-events: none; }
+
+/* Bedienung auf der Karte */
+.zoom { position: absolute; right: 12px; bottom: 16px; display: grid; gap: 6px; }
+.zoom button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 20px; line-height: 1; }
+.zoom button:hover { border-color: var(--mute); }
+.hinweis { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, .45); color: #fff; font-weight: 600; font-size: 18px; text-align: center; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.hinweis.an { opacity: 1; }
+
+/* Infokarte */
+.card { position: absolute; left: 16px; bottom: 16px; width: min(350px, calc(100% - 84px)); max-height: calc(100% - 32px); overflow: auto; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.card h2, .card h3 { margin: 6px 0 2px; font-size: 17px; line-height: 1.3; }
+.card .ort { font-size: 14px; color: var(--mute); }
+.card .art { display: flex; align-items: center; gap: 8px; margin-right: 32px; font-size: 13px; font-weight: 600; color: var(--mute); }
+.card .links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px; font-size: 14px; }
+.card .links a { color: var(--c); font-weight: 600; }
+.card .zu { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border: 0; background: none; color: var(--mute); font-size: 22px; line-height: 1; }
+.logo { width: max-content; max-width: calc(100% - 36px); margin: 0 0 10px; padding: 6px 10px; background: #fff; border-radius: 8px; }
+.logo img { display: block; max-width: 100%; max-height: 44px; }
+.dot { flex: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+
+.seg { display: inline-flex; flex: none; border: 1px solid var(--edge); border-radius: 999px; overflow: hidden; }
+.seg button { min-height: 40px; padding: 0 16px; border: 0; background: none; color: var(--mute); }
+.seg button[aria-pressed=true] { background: var(--ink); color: var(--bg); font-weight: 600; }
+.seg button:focus-visible { outline-offset: -4px; }
+
+@media (max-width: 600px) { .card { left: 10px; bottom: 10px; width: calc(100% - 72px); } .zoom { right: 10px; bottom: 10px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
